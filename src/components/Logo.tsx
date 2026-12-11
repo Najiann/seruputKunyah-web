@@ -3,16 +3,21 @@ import React from 'react';
 interface LogoProps {
   className?: string;
   showText?: boolean;
+  hideSubtext?: boolean;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'full' | 'mark-only' | 'horizontal';
+  tone?: 'brand' | 'light';
 }
 
 export const Logo: React.FC<LogoProps> = ({
   className = '',
   showText = true,
+  hideSubtext = false,
   size = 'md',
   variant = 'horizontal',
+  tone = 'brand',
 }) => {
+  const isLight = tone === 'light';
   const iconSizeMap = {
     sm: 'w-8 h-8',
     md: 'w-10 h-10 sm:w-11 sm:h-11',
@@ -215,12 +220,22 @@ export const Logo: React.FC<LogoProps> = ({
       {LogoMark}
       {showText && (
         <div className="flex flex-col">
-          <span className="font-heading font-black tracking-tight text-[#C7320B] text-lg sm:text-xl leading-none whitespace-nowrap">
+          <span
+            className={`font-heading font-black tracking-tight text-lg sm:text-xl leading-none whitespace-nowrap ${
+              isLight ? 'text-[#FCF6E0]' : 'text-[#C7320B]'
+            }`}
+          >
             SERUPUT &amp; KUNYAH
           </span>
-          <span className="hidden xl:block text-[11px] font-semibold text-[#6E2C1B] tracking-wide mt-1 whitespace-nowrap">
-            Seruput Segar, Kunyah Lezat
-          </span>
+          {!hideSubtext && (
+            <span
+              className={`hidden xl:block text-[11px] font-semibold tracking-wide mt-1 whitespace-nowrap ${
+                isLight ? 'text-[#F5E7B8]' : 'text-[#6E2C1B]'
+              }`}
+            >
+              Seruput Segar, Kunyah Lezat
+            </span>
+          )}
         </div>
       )}
     </div>

@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -26,34 +26,32 @@ export const Navbar: React.FC<NavbarProps> = () => {
     { label: 'Beranda', href: '#hero' },
     { label: 'Menu', href: '#menu' },
     ...(BUNDLES_ENABLED ? [{ label: 'Paket Kombo', href: '#paket' }] : []),
-    { label: 'Tentang Kami', href: '#tentang' },
-    { label: 'Cara Pesan', href: '#cara-pesan' },
+    { label: 'Tentang', href: '#tentang' },
     { label: 'Ulasan', href: '#ulasan' },
     { label: 'Kontak', href: '#kontak' },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
         isScrolled
-          ? 'bg-[#FCF6E0]/95 backdrop-blur-md shadow-sm border-b border-[#EAD29C]/60 py-3'
-          : 'bg-[#FCF6E0] py-4 sm:py-5 border-b border-transparent'
+          ? 'bg-[#A12606]/95 backdrop-blur-md shadow-md border-b border-[#FF8234]/25 py-3'
+          : 'bg-transparent py-4 sm:py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        
-        {/* Brand Logo & Name (Airy & Non-crowding) */}
-        <a href="#hero" className="flex items-center group focus:outline-none shrink-0">
-          <Logo size="md" variant="horizontal" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Wordmark */}
+        <a href="#hero" className="flex items-center focus:outline-none shrink-0 whitespace-nowrap">
+          <Logo size="md" variant="horizontal" tone="light" hideSubtext />
         </a>
 
-        {/* Desktop Navigation Links (Spacious with generous gap, cleanly hidden on <1024px) */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-bold text-[#C7320B]">
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-7 text-sm font-bold text-[#FCF6E0]/90">
           {navLinks.map(link => (
             <a
               key={link.label}
               href={link.href}
-              className="relative text-[#C7320B]/85 hover:text-[#C7320B] transition-colors py-1 group whitespace-nowrap"
+              className="relative hover:text-[#F5E7B8] transition-colors py-1 group whitespace-nowrap shrink-0"
             >
               {link.label}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FF8234] transition-all duration-200 group-hover:w-full" />
@@ -61,71 +59,60 @@ export const Navbar: React.FC<NavbarProps> = () => {
           ))}
         </nav>
 
-        {/* Right Action Controls */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          {/* Cart Trigger Button */}
+        {/* Zone 3: Primary Action (Shopping Bag / Keranjang) + Mobile Drawer Button */}
+        <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={openCart}
             type="button"
-            className="relative inline-flex items-center justify-center p-2.5 sm:px-3.5 sm:py-2 text-[#C7320B] bg-[#F5E7B8] hover:bg-[#EFE0B0] rounded-xl transition-all duration-200 active:scale-95 border border-[#EAD29C] cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-[#3E1004] bg-[#FCF6E0] hover:bg-[#F5E7B8] rounded-xl transition-all duration-200 active:scale-95 border border-[#EAD29C] shadow-xs cursor-pointer whitespace-nowrap shrink-0"
             aria-label={`Keranjang belanja, ${totalItems} item`}
           >
-            <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-[#C7320B]" />
-            <span className="hidden sm:inline font-bold text-xs ml-1.5 text-[#C7320B]">
+            <ShoppingBag className="w-4 h-4 text-[#C7320B]" />
+            <span className="font-extrabold text-xs sm:text-sm text-[#C7320B]">
               Keranjang
             </span>
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 sm:static sm:ml-2 bg-[#C7320B] text-white text-[10px] sm:text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-xs animate-pulse">
+              <span className="bg-[#C7320B] text-[#FCF6E0] text-[11px] font-black min-w-[20px] h-5 px-1.5 rounded-md flex items-center justify-center tabular-nums">
                 {totalItems}
               </span>
             )}
           </button>
 
-          {/* Primary CTA Button "Pesan Sekarang" */}
-          <a
-            href="#menu"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-bold text-[#FCF6E0] bg-[#C7320B] hover:bg-[#A12606] rounded-xl shadow-xs transition-all duration-200 hover:shadow active:scale-95 whitespace-nowrap"
-          >
-            Pesan Sekarang
-          </a>
-
-          {/* Mobile Menu Hamburger (Visible on <1024px) */}
           <button
             onClick={() => setMobileMenuOpen(prev => !prev)}
             type="button"
-            className="lg:hidden p-2 text-[#C7320B] hover:bg-[#F5E7B8] rounded-xl transition-colors ml-0.5 cursor-pointer"
+            className="lg:hidden p-2 text-[#FCF6E0] hover:bg-[#FCF6E0]/15 rounded-xl transition-colors cursor-pointer"
             aria-label="Menu navigasi"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-
       </div>
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#FCF6E0] border-b border-[#EAD29C] px-5 py-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200 shadow-lg">
-          <div className="flex flex-col space-y-1.5 pt-1 pb-2">
+        <div className="lg:hidden bg-[#A12606] border-b border-[#FF8234]/30 px-5 py-4 space-y-3 shadow-xl">
+          <div className="flex flex-col space-y-1 pt-1 pb-2">
             {navLinks.map(link => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm sm:text-base font-bold text-[#C7320B] hover:bg-[#F5E7B8]/60 rounded-xl transition-colors"
+                className="px-3 py-2.5 text-sm font-bold text-[#FCF6E0] hover:bg-[#C7320B] rounded-xl transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          <div className="pt-2 border-t border-[#EAD29C]/60 flex flex-col gap-2">
+          <div className="pt-2 border-t border-[#FCF6E0]/20">
             <a
               href="#menu"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 text-xs sm:text-sm font-bold text-white bg-[#C7320B] rounded-xl shadow-xs"
+              className="block w-full text-center py-2.5 text-sm font-extrabold text-[#3E1004] bg-[#FCF6E0] hover:bg-[#F5E7B8] rounded-xl transition-colors"
             >
-              Pesan Sekarang
+              Lihat Menu Pilihan
             </a>
           </div>
         </div>

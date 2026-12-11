@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Check, Flame, Sparkles } from 'lucide-react';
+import { Plus, Check, Star } from 'lucide-react';
 import { Product } from '../types';
 import { formatRupiah } from '../utils/currency';
 import { useCart } from '../context/CartContext';
@@ -29,8 +29,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   return (
-    <article className="group bg-[#FFFDF5] rounded-2xl border border-[#EAD29C] overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col h-full hover:border-[#FF8234]/80">
-      {/* Product Image Frame */}
+    <article className="group bg-[#FFFDF5] rounded-2xl border border-[#EAD29C] overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#FF8234] transition-all duration-200 flex flex-col h-full">
+      {/* Product Image Frame (Clean image-first presentation with max 1 quiet badge) */}
       <div className="relative aspect-4/3 overflow-hidden bg-[#F5E7B8]/50 flex items-center justify-center">
         {product.image && !imgFailed ? (
           <img
@@ -52,28 +52,31 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
         )}
 
-        {/* Category & Badge Overlay */}
-        <div className="absolute top-3 left-3 flex items-center gap-1.5">
-          <span className="bg-[#FCF6E0]/95 text-[#C7320B] text-[11px] font-bold px-2.5 py-1 rounded-md border border-[#EAD29C] shadow-xs">
-            {product.categoryLabel}
+        {product.badge && (
+          <span className="absolute top-3 right-3 bg-[#C7320B] text-[#FCF6E0] text-[11px] font-bold px-2.5 py-1 rounded-md shadow-xs">
+            {product.badge}
           </span>
-          {product.badge && (
-            <span className="bg-[#C7320B] text-[#FCF6E0] text-[11px] font-bold px-2.5 py-1 rounded-md shadow-xs">
-              {product.badge}
-            </span>
-          )}
-        </div>
+        )}
       </div>
 
       {/* Content Area */}
       <div className="p-5 flex flex-col flex-1 justify-between">
-        <div className="space-y-2">
+        <div className="space-y-2.5">
+          {/* Unboxed Metadata Row (Zero-pill discipline) */}
+          <div className="flex items-center justify-between text-xs text-[#6E2C1B] font-semibold">
+            <span>{product.categoryLabel}</span>
+            <span className="inline-flex items-center gap-1 text-[#D97706] font-bold">
+              <Star className="w-3.5 h-3.5 fill-[#D97706]" />
+              <span className="text-[#3E1004] tabular-nums">5.0</span>
+            </span>
+          </div>
+
           {/* Product Title & Price */}
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-heading text-lg sm:text-xl font-black text-[#C7320B] group-hover:text-[#FF8234] transition-colors leading-snug">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="font-heading text-lg sm:text-xl font-black text-[#3E1004] group-hover:text-[#C7320B] transition-colors leading-snug">
               {product.name}
             </h3>
-            <span className="font-heading font-black text-lg text-[#C7320B] whitespace-nowrap">
+            <span className="font-heading font-black text-lg text-[#C7320B] whitespace-nowrap tabular-nums">
               {formatRupiah(product.price)}
             </span>
           </div>
@@ -83,17 +86,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             {product.description}
           </p>
 
-          {/* Option/Variant Selector if applicable (Spiciness / Sweetness) */}
+          {/* Option/Variant Selector if applicable */}
           {product.spicyOptions && product.spicyOptions.length > 0 && (
-            <div className="pt-2">
-              <label htmlFor={`variant-${product.id}`} className="block text-[11px] font-bold text-[#6E2C1B] uppercase tracking-wider mb-1">
-                {product.category === 'food' ? 'Pilihan Tingkat Rasa:' : 'Tingkat Manis:'}
+            <div className="pt-1">
+              <label
+                htmlFor={`variant-${product.id}`}
+                className="block text-[11px] font-bold text-[#6E2C1B] mb-1"
+              >
+                {product.category === 'food' ? 'Pilihan Tingkat Rasa' : 'Tingkat Manis'}
               </label>
               <select
                 id={`variant-${product.id}`}
                 value={selectedVariant}
                 onChange={e => setSelectedVariant(e.target.value)}
-                className="w-full text-xs font-semibold py-1.5 px-2.5 bg-[#F5E7B8]/40 border border-[#EAD29C] rounded-lg text-[#C7320B] focus:outline-none focus:ring-1 focus:ring-[#FF8234]"
+                className="w-full text-xs font-semibold py-2 px-3 bg-[#FCF6E0] border border-[#EAD29C] rounded-lg text-[#3E1004] focus:outline-none focus:border-[#FF8234] cursor-pointer"
               >
                 {product.spicyOptions.map(opt => (
                   <option key={opt} value={opt}>
@@ -110,16 +116,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <button
             onClick={handleAdd}
             type="button"
-            className={`w-full py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-xs active:scale-95 ${
+            className={`w-full py-2.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer active:scale-95 ${
               isAdded
                 ? 'bg-[#FF8234] text-[#3E1004]'
-                : 'bg-[#C7320B] hover:bg-[#A12606] text-white hover:shadow'
+                : 'bg-[#C7320B] hover:bg-[#A12606] text-[#FCF6E0]'
             }`}
           >
             {isAdded ? (
               <>
                 <Check className="w-4 h-4" />
-                <span>Berhasil Ditambahkan!</span>
+                <span>Berhasil Ditambahkan</span>
               </>
             ) : (
               <>

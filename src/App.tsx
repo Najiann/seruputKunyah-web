@@ -29,6 +29,11 @@ function MainLayout({ onOpenAdminPortal }: { onOpenAdminPortal: () => void }) {
   const [reviews, setReviews] = useState<CustomerReview[]>(getCustomerReviews());
   const [isDevAdminOpen, setIsDevAdminOpen] = useState(false);
   const [isGmpQuotaExceeded, setIsGmpQuotaExceeded] = useState(false);
+  const [heroFilter, setHeroFilter] = useState<{
+    category: 'all' | 'food' | 'drink';
+    query: string;
+    nonce: number;
+  }>({ category: 'all', query: '', nonce: 0 });
   const { openCart } = useCart();
 
   // Load live reviews from Supabase (falls back cleanly to local storage if not yet configured)
@@ -123,10 +128,19 @@ function MainLayout({ onOpenAdminPortal }: { onOpenAdminPortal: () => void }) {
       {/* Main Page Sections */}
       <main className="flex-1">
         {/* A. Hero Section */}
-        <HeroSection onOrderNow={handleOrderNow} />
+        <HeroSection
+          onOrderNow={handleOrderNow}
+          onSearchFilter={(category, query) =>
+            setHeroFilter(prev => ({ category, query, nonce: prev.nonce + 1 }))
+          }
+        />
 
         {/* B. Product Menu Section */}
-        <ProductSection />
+        <ProductSection
+          externalCategory={heroFilter.category}
+          externalSearchQuery={heroFilter.query}
+          filterNonce={heroFilter.nonce}
+        />
 
         {/* C. Brand Story Section */}
         <BrandStory />
