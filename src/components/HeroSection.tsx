@@ -149,10 +149,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOrderNow, onSearchFi
                 ·
               </span>
               <span>Bumbu Gurih Pilihan</span>
-              <span aria-hidden="true" className="text-[#FF8234]">
-                ·
-              </span>
-              <span>Mulai Rp4.000</span>
             </div>
 
             {/* Featured Mini Menu Cards Row (Overlapping circular dish avatar + price, matching reference) */}
