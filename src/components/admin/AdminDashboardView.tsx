@@ -81,7 +81,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-10 w-64 bg-[#F5E7B8]/70 rounded-xl animate-pulse" />
+        <div className="h-28 w-full bg-[#F5E7B8]/70 rounded-3xl animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="h-28 bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl animate-pulse" />
@@ -93,19 +93,28 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header & Period Filter */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#C7320B] tracking-tight">
-            Ringkasan Operasional
+      {/* Signature Terracotta-Orange Welcome & Period Hero Strip */}
+      <div
+        className="rounded-3xl p-6 sm:p-7 text-[#FCF6E0] shadow-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5"
+        style={{
+          background:
+            'radial-gradient(circle at 85% 30%, #FF8234 0%, #C7320B 52%, #A12606 100%)',
+        }}
+      >
+        <div className="space-y-1">
+          <p className="text-xs font-semibold italic text-[#F5E7B8]">
+            Ringkasan Operasional · SERUPUT &amp; KUNYAH
+          </p>
+          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#FCF6E0] tracking-tight">
+            Halo, {profile?.display_name || 'Tim Operasional'}!
           </h1>
-          <p className="text-xs sm:text-sm text-[#6E2C1B] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#FCF6E0]/90">
             Pantau total transaksi, omzet periode, serta stok produk yang perlu diperhatikan.
           </p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex p-1 bg-[#F5E7B8]/70 border border-[#EAD29C] rounded-xl gap-1">
+          <div className="inline-flex p-1 bg-[#FFFDF5] border border-[#EAD29C] rounded-xl gap-1">
             {(
               [
                 { id: 'today', label: 'Hari Ini' },
@@ -120,7 +129,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                 onClick={() => setPeriod(opt.id)}
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   period === opt.id
-                    ? 'bg-[#C7320B] text-white'
+                    ? 'bg-[#C7320B] text-[#FCF6E0]'
                     : 'text-[#6E2C1B] hover:text-[#C7320B]'
                 }`}
               >
@@ -132,7 +141,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           <button
             type="button"
             onClick={onRefresh}
-            className="p-2 bg-[#FFFDF5] border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] rounded-xl transition-colors cursor-pointer"
+            className="p-2.5 bg-[#FF8234] hover:bg-[#e86e22] text-[#3E1004] rounded-xl transition-colors cursor-pointer"
             title="Muat ulang data"
             aria-label="Muat ulang data"
           >
@@ -144,7 +153,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       {/* 4 KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1.5">
-          <p className="text-xs font-semibold text-[#6E2C1B]">Total Omzet (Completed)</p>
+          <p className="text-xs font-semibold text-[#6E2C1B]">Total Omzet (Selesai)</p>
           <p className="font-mono tabular-nums text-2xl font-black text-[#C7320B]">
             {formatRupiah(metrics.revenue)}
           </p>
@@ -155,7 +164,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1.5">
           <p className="text-xs font-semibold text-[#6E2C1B]">Total Transaksi Sukses</p>
-          <p className="font-mono tabular-nums text-2xl font-black text-[#C7320B]">
+          <p className="font-mono tabular-nums text-2xl font-black text-[#3E1004]">
             {metrics.txCount}
           </p>
           <p className="text-xs text-[#6E2C1B] font-mono tabular-nums">
@@ -165,7 +174,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1.5">
           <p className="text-xs font-semibold text-[#6E2C1B]">Produk Aktif di Katalog</p>
-          <p className="font-mono tabular-nums text-2xl font-black text-[#C7320B]">
+          <p className="font-mono tabular-nums text-2xl font-black text-[#3E1004]">
             {products.filter((p) => p.is_active).length}
           </p>
           <p className="text-xs text-[#6E2C1B] font-mono tabular-nums">
@@ -189,22 +198,22 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       </div>
 
       {/* Quick Navigation Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <button
           type="button"
           onClick={() => onNavigate('pos')}
-          className="text-left p-4 bg-[#FFFDF5] border border-[#EAD29C] hover:border-[#FF8234] rounded-2xl transition-colors flex items-center justify-between gap-3 cursor-pointer"
+          className="text-left p-4 bg-[#C7320B] hover:bg-[#A12606] text-[#FCF6E0] rounded-2xl transition-colors flex items-center justify-between gap-3 cursor-pointer"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2.5 bg-[#C7320B] text-white rounded-xl shrink-0">
+            <div className="p-2.5 bg-[#FF8234] text-[#3E1004] rounded-xl shrink-0">
               <ShoppingCart className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-black text-[#C7320B] truncate">Buka Kasir POS</p>
-              <p className="text-xs text-[#6E2C1B] truncate">Catat pesanan booth &amp; chat</p>
+              <p className="text-sm font-black text-[#FCF6E0] truncate">Buka Kasir POS</p>
+              <p className="text-xs text-[#F5E7B8] truncate">Catat pesanan booth &amp; chat</p>
             </div>
           </div>
-          <ArrowRight className="w-4 h-4 text-[#C7320B] shrink-0" />
+          <ArrowRight className="w-4 h-4 text-[#F5E7B8] shrink-0" />
         </button>
 
         <button
@@ -217,7 +226,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               <Package className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-black text-[#C7320B] truncate">Produk &amp; Stok</p>
+              <p className="text-sm font-black text-[#3E1004] truncate">Produk &amp; Stok</p>
               <p className="text-xs text-[#6E2C1B] truncate">Kelola harga &amp; inventori</p>
             </div>
           </div>
@@ -234,7 +243,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               <ReceiptText className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-black text-[#C7320B] truncate">Riwayat Transaksi</p>
+              <p className="text-sm font-black text-[#3E1004] truncate">Riwayat Transaksi</p>
               <p className="text-xs text-[#6E2C1B] truncate">Periksa detail &amp; struk</p>
             </div>
           </div>
@@ -252,7 +261,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                 <BarChart3 className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-black text-[#C7320B] truncate">Laporan Penjualan</p>
+                <p className="text-sm font-black text-[#3E1004] truncate">Laporan Penjualan</p>
                 <p className="text-xs text-[#6E2C1B] truncate">Rekap per tanggal &amp; CSV</p>
               </div>
             </div>
@@ -263,10 +272,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
       {/* Main Split: Stock Attention & Recent Transactions */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Inventory Watchlist */}
         <section className="lg:col-span-5 bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#EAD29C] flex items-center justify-between">
-            <h2 className="font-heading font-black text-base text-[#C7320B]">
+          <div className="px-5 py-4 border-b border-[#EAD29C] flex items-center justify-between bg-[#FCF6E0]/60">
+            <h2 className="font-heading font-black text-base text-[#3E1004]">
               Inventori &amp; Stok Produk
             </h2>
             <button
@@ -321,10 +329,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           </div>
         </section>
 
-        {/* Right: Recent Transactions */}
         <section className="lg:col-span-7 bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#EAD29C] flex items-center justify-between">
-            <h2 className="font-heading font-black text-base text-[#C7320B]">
+          <div className="px-5 py-4 border-b border-[#EAD29C] flex items-center justify-between bg-[#FCF6E0]/60">
+            <h2 className="font-heading font-black text-base text-[#3E1004]">
               Transaksi Tersimpan Terbaru
             </h2>
             <button
@@ -338,14 +345,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
           {recentTx.length === 0 ? (
             <div className="p-8 text-center space-y-3">
-              <p className="text-sm font-bold text-[#C7320B]">Belum Ada Transaksi Tersimpan</p>
+              <p className="text-sm font-bold text-[#3E1004]">Belum Ada Transaksi Tersimpan</p>
               <p className="text-xs text-[#6E2C1B] max-w-sm mx-auto">
                 Semua ringkasan dan laporan dihitung otomatis dari transaksi nyata. Mulai catat penjualan di Kasir POS.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('pos')}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#C7320B] hover:bg-[#A12606] text-white text-xs font-bold rounded-xl cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#C7320B] hover:bg-[#A12606] text-[#FCF6E0] text-xs font-bold rounded-xl cursor-pointer"
               >
                 <ShoppingCart className="w-3.5 h-3.5" />
                 <span>Mulai Transaksi POS</span>
@@ -354,7 +361,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F5E7B8]/50 border-b border-[#EAD29C] text-[#6E2C1B] font-bold">
+                <thead className="bg-[#F5E7B8]/55 border-b border-[#EAD29C] text-[#3E1004] font-bold">
                   <tr>
                     <th className="py-2.5 px-4">No. Transaksi</th>
                     <th className="py-2.5 px-4">Waktu</th>

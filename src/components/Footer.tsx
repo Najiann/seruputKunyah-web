@@ -47,16 +47,19 @@ export const Footer: React.FC<FooterProps> = ({ storeConfig, onTriggerSecretDev 
   ];
 
   return (
-    <footer className="bg-[#F5E7B8] border-t-2 border-[#EAD29C] text-[#C7320B] pt-14 pb-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-[#EAD29C]">
-          
+    <footer
+      className="text-[#FCF6E0] pt-14 pb-10 border-t border-[#FF8234]/30"
+      style={{
+        background: 'linear-gradient(155deg, #A12606 0%, #8F2205 65%, #A12606 100%)',
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-[#FCF6E0]/20">
           {/* Brand Info & Tagline */}
           <div className="md:col-span-5 space-y-4">
-            <Logo size="md" variant="horizontal" />
-            
-            <p className="text-xs sm:text-sm text-[#6E2C1B] max-w-sm leading-relaxed">
+            <Logo size="md" variant="horizontal" tone="light" />
+
+            <p className="text-xs sm:text-sm text-[#F5E7B8] max-w-sm leading-relaxed">
               Usaha kuliner mahasiswa yang menyajikan camilan makaroni gurih renyah dan minuman es teh segar berkualitas dengan harga bersahabat.
             </p>
 
@@ -65,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ storeConfig, onTriggerSecretDev 
                 href={`https://wa.me/${storeConfig.whatsappNumber.replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-[#FCF6E0] border border-[#EAD29C] text-[#C7320B] hover:bg-[#C7320B] hover:text-white flex items-center justify-center transition-colors shadow-2xs"
+                className="w-10 h-10 rounded-xl bg-[#FCF6E0] text-[#C7320B] hover:bg-[#FF8234] hover:text-[#3E1004] flex items-center justify-center transition-colors shadow-xs"
                 aria-label="WhatsApp SERUPUT & KUNYAH"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -75,7 +78,7 @@ export const Footer: React.FC<FooterProps> = ({ storeConfig, onTriggerSecretDev 
                 href={storeConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-[#FCF6E0] border border-[#EAD29C] text-[#C7320B] hover:bg-[#C7320B] hover:text-white flex items-center justify-center transition-colors shadow-2xs"
+                className="w-10 h-10 rounded-xl bg-[#FCF6E0] text-[#C7320B] hover:bg-[#FF8234] hover:text-[#3E1004] flex items-center justify-center transition-colors shadow-xs"
                 aria-label="Instagram SERUPUT & KUNYAH"
               >
                 <Instagram className="w-4 h-4" />
@@ -85,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ storeConfig, onTriggerSecretDev 
 
           {/* Quick Navigation Links */}
           <div className="md:col-span-4 space-y-3">
-            <h4 className="font-heading font-black text-sm uppercase tracking-wider text-[#C7320B]">
+            <h4 className="font-heading font-black text-sm tracking-wide text-[#FCF6E0]">
               Navigasi Halaman
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm">
@@ -93,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ storeConfig, onTriggerSecretDev 
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-[#6E2C1B] hover:text-[#C7320B] transition-colors"
+                    className="text-[#F5E7B8] hover:text-[#FCF6E0] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -102,36 +105,35 @@ export const Footer: React.FC<FooterProps> = ({ storeConfig, onTriggerSecretDev 
             </ul>
           </div>
 
-          {/* Notes & Student Entrepreneurship project badge */}
+          {/* Notes & Student Entrepreneurship project */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="font-heading font-black text-sm uppercase tracking-wider text-[#C7320B]">
+            <h4 className="font-heading font-black text-sm tracking-wide text-[#FCF6E0]">
               Kewirausahaan Mahasiswa
             </h4>
-            <p className="text-xs text-[#6E2C1B] leading-relaxed">
+            <p className="text-xs text-[#F5E7B8] leading-relaxed">
               Proyek rintisan kuliner digital kampus. Pengolahan home-based dengan standar kebersihan terjaga.
             </p>
             <div className="pt-2">
               <button
                 onClick={scrollToTop}
                 type="button"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C7320B] hover:text-[#FF8234] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF8234] hover:bg-[#e86e22] text-[#3E1004] text-xs font-extrabold rounded-xl transition-colors cursor-pointer"
               >
                 <ArrowUp className="w-3.5 h-3.5" />
                 <span>Kembali ke Atas</span>
               </button>
             </div>
           </div>
-
         </div>
 
-        {/* Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#6E2C1B] gap-3 border-t border-[#EAD29C]/60 mt-2">
+        {/* Copyright (preserves secret 5-tap trigger) */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#F5E7B8] gap-3 mt-2">
           <p
             onClick={handleCopyrightClick}
             className="cursor-default select-none transition-colors"
             title=""
           >
-            &copy; {new Date().getFullYear()} <strong>SERUPUT &amp; KUNYAH</strong>. All rights reserved.
+            &copy; {new Date().getFullYear()} <strong className="text-[#FCF6E0]">SERUPUT &amp; KUNYAH</strong>. All rights reserved.
           </p>
 
           <p className="flex items-center gap-1 select-none">
@@ -140,7 +142,6 @@ export const Footer: React.FC<FooterProps> = ({ storeConfig, onTriggerSecretDev 
             <span>untuk Tugas Matkul Kewirausahaan</span>
           </p>
         </div>
-
       </div>
     </footer>
   );

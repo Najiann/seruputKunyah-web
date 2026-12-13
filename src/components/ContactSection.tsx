@@ -15,7 +15,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ storeConfig }) =
   return (
     <section
       id="kontak"
-      className="py-16 sm:py-24 bg-[#FFFDF5] relative border-t border-[#EAD29C]"
+      className="py-16 sm:py-24 bg-[#FCF6E0] relative border-t border-[#EAD29C]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -34,7 +34,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ storeConfig }) =
         {/* Info Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Card 1: WhatsApp */}
-          <div className="bg-[#FCF6E0] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between hover:border-[#FF8234] transition-colors">
+          <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between hover:border-[#FF8234] transition-colors">
             <div>
               <div className="w-11 h-11 rounded-xl bg-[#C7320B] text-[#FCF6E0] flex items-center justify-center mb-4">
                 <MessageCircle className="w-5 h-5" />
@@ -63,7 +63,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ storeConfig }) =
           </div>
 
           {/* Card 2: Instagram */}
-          <div className="bg-[#FCF6E0] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between hover:border-[#FF8234] transition-colors">
+          <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between hover:border-[#FF8234] transition-colors">
             <div>
               <div className="w-11 h-11 rounded-xl bg-[#FF8234] text-[#3E1004] flex items-center justify-center mb-4">
                 <Instagram className="w-5 h-5" />
@@ -92,7 +92,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ storeConfig }) =
           </div>
 
           {/* Card 3: Alamat & Area Pelayanan */}
-          <div className="bg-[#FCF6E0] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between hover:border-[#FF8234] transition-colors">
+          <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between hover:border-[#FF8234] transition-colors">
             <div>
               <div className="w-11 h-11 rounded-xl bg-[#F5E7B8] text-[#C7320B] flex items-center justify-center mb-4 border border-[#EAD29C]">
                 <MapPin className="w-5 h-5" />
@@ -120,7 +120,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ storeConfig }) =
           </div>
 
           {/* Card 4: Jam Operasional */}
-          <div className="bg-[#FCF6E0] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between">
+          <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div className="w-11 h-11 rounded-xl bg-[#F5E7B8] text-[#C7320B] flex items-center justify-center mb-4 border border-[#EAD29C]">
                 <Clock className="w-5 h-5" />
@@ -142,24 +142,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ storeConfig }) =
           </div>
         </div>
 
-        {/* Google Maps Embedded Location Card */}
+        {/* Google Maps Embedded Location Card with Terracotta Header */}
         <div
           id="lokasi-peta"
-          className="mt-8 bg-[#FCF6E0] border border-[#EAD29C] rounded-2xl overflow-hidden"
+          className="mt-8 bg-[#FFFDF5] border border-[#EAD29C] rounded-3xl overflow-hidden shadow-sm"
         >
-          <div className="p-5 sm:px-7 sm:py-5 border-b border-[#EAD29C] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[#FFFDF5]">
+          <div
+            className="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[#FCF6E0]"
+            style={{
+              background: 'linear-gradient(115deg, #A12606 0%, #C7320B 60%, #FF8234 100%)',
+            }}
+          >
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#C7320B] text-[#FCF6E0] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-10 h-10 rounded-xl bg-[#FCF6E0] text-[#C7320B] flex items-center justify-center shrink-0 mt-0.5">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs font-semibold italic text-[#C7320B]">
+                <p className="text-xs font-semibold italic text-[#F5E7B8]">
                   Peta Lokasi Google Maps
                 </p>
-                <h3 className="font-heading font-black text-lg sm:text-xl text-[#3E1004]">
+                <h3 className="font-heading font-black text-lg sm:text-xl text-[#FCF6E0]">
                   {storeConfig.storeAddress}
                 </h3>
-                <p className="text-xs text-[#6E2C1B] mt-0.5">
+                <p className="text-xs text-[#F5E7B8] mt-0.5">
                   {storeConfig.campusArea}
                 </p>
               </div>
@@ -169,7 +174,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ storeConfig }) =
               href={mapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FF8234] hover:bg-[#e86e22] text-[#3E1004] text-xs font-extrabold rounded-xl transition-colors shrink-0 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FF8234] hover:bg-[#e86e22] text-[#3E1004] text-xs font-extrabold rounded-xl transition-colors shrink-0 whitespace-nowrap shadow-sm"
             >
               <Navigation className="w-4 h-4" />
               <span>Buka Google Maps</span>

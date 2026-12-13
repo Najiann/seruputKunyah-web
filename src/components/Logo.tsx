@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { getStoreConfig } from '../config/storeConfig';
+import { StoreConfig } from '../types';
 
 interface LogoProps {
   className?: string;
@@ -18,15 +20,49 @@ export const Logo: React.FC<LogoProps> = ({
   tone = 'brand',
 }) => {
   const isLight = tone === 'light';
+  const [customLogoUrl, setCustomLogoUrl] = useState<string>(
+    () => getStoreConfig().logoUrl || '/images/logo.png'
+  );
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    const syncLogo = (event?: Event) => {
+      const customEvent = event as CustomEvent<StoreConfig> | undefined;
+      const nextUrl = customEvent?.detail?.logoUrl ?? getStoreConfig().logoUrl ?? '/images/logo.png';
+      setCustomLogoUrl(nextUrl || '/images/logo.png');
+      setImgFailed(false);
+    };
+
+    window.addEventListener('seruput_store_config_updated', syncLogo);
+    window.addEventListener('storage', syncLogo);
+    return () => {
+      window.removeEventListener('seruput_store_config_updated', syncLogo);
+      window.removeEventListener('storage', syncLogo);
+    };
+  }, []);
+
   const iconSizeMap = {
     sm: 'w-8 h-8',
     md: 'w-10 h-10 sm:w-11 sm:h-11',
     lg: 'w-16 h-16',
-    xl: 'w-24 h-24 sm:w-28 sm:h-28',
+    xl: 'w-32 h-32 sm:w-36 sm:h-36',
   };
 
-  // Authentic hand-crafted vector emblem with transparent background (no white box!)
-  const LogoMark = (
+  const useImageLogo = Boolean(customLogoUrl && customLogoUrl !== '__svg__' && !imgFailed);
+
+  // Official brand logo image (default: /images/logo.png) or hand-crafted vector emblem fallback
+  const LogoMark = useImageLogo ? (
+    <div
+      className={`${iconSizeMap[size]} rounded-full overflow-hidden flex items-center justify-center shrink-0 drop-shadow-xs transition-transform duration-300 hover:scale-[1.03]`}
+    >
+      <img
+        src={customLogoUrl}
+        alt="Logo SERUPUT & KUNYAH"
+        className="w-full h-full object-contain rounded-full"
+        onError={() => setImgFailed(true)}
+      />
+    </div>
+  ) : (
     <svg
       viewBox="0 0 200 200"
       className={`${iconSizeMap[size]} shrink-0 transition-transform duration-300 hover:rotate-2`}

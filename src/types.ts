@@ -45,6 +45,7 @@ export interface StoreConfig {
   gmapsUrl?: string; // optional direct Google Maps share URL
   operationalHours: string; // e.g. "Senin – Sabtu, 10.00 – 20.00 WIB"
   brandTagline: string;
+  logoUrl?: string;
 }
 
 export interface CustomerReview {

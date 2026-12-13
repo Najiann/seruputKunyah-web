@@ -13,6 +13,7 @@ export const DEFAULT_STORE_CONFIG: StoreConfig = {
   gmapsUrl: '',
   operationalHours: 'Senin – Sabtu, 10.00 – 19.30 WIB',
   brandTagline: 'Seruput Segar, Kunyah Lezat',
+  logoUrl: '/images/logo.png',
 };
 
 const STORAGE_KEY = 'seruput_kunyah_config_v3';
@@ -21,7 +22,12 @@ export function getStoreConfig(): StoreConfig {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      return { ...DEFAULT_STORE_CONFIG, ...JSON.parse(saved) };
+      const parsed = JSON.parse(saved) as Partial<StoreConfig>;
+      return {
+        ...DEFAULT_STORE_CONFIG,
+        ...parsed,
+        logoUrl: parsed.logoUrl && parsed.logoUrl.trim() ? parsed.logoUrl : DEFAULT_STORE_CONFIG.logoUrl,
+      };
     }
   } catch (err) {
     console.warn('Failed to load store config from localStorage', err);
@@ -34,6 +40,9 @@ export function saveStoreConfig(config: Partial<StoreConfig>): StoreConfig {
   const updated = { ...current, ...config };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('seruput_store_config_updated', { detail: updated }));
+    }
   } catch (err) {
     console.warn('Failed to save store config', err);
   }

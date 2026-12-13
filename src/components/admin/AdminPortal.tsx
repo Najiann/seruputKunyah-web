@@ -83,8 +83,16 @@ const AdminPortalShell: React.FC<AdminPortalProps> = ({ onBackToStore }) => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FCF6E0] flex items-center justify-center p-6">
-        <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl px-6 py-4 text-sm font-bold text-[#C7320B]">
-          Memeriksa sesi autentikasi...
+        <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-3xl overflow-hidden shadow-lg max-w-xs w-full text-center">
+          <div
+            className="h-2 w-full"
+            style={{
+              background: 'linear-gradient(115deg, #A12606 0%, #C7320B 60%, #FF8234 100%)',
+            }}
+          />
+          <div className="px-6 py-5 text-sm font-black text-[#3E1004]">
+            Memeriksa sesi autentikasi...
+          </div>
         </div>
       </div>
     );

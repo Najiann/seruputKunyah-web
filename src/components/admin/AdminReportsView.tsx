@@ -182,12 +182,20 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div
+        className="rounded-3xl p-5 sm:p-6 text-[#FCF6E0] shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        style={{
+          background: 'linear-gradient(115deg, #A12606 0%, #C7320B 58%, #FF8234 100%)',
+        }}
+      >
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#C7320B] tracking-tight">
+          <p className="text-xs font-semibold italic text-[#F5E7B8]">
+            Rekapitulasi Omzet &amp; Ekspor Data
+          </p>
+          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#FCF6E0] tracking-tight">
             Laporan Penjualan
           </h1>
-          <p className="text-xs sm:text-sm text-[#6E2C1B] mt-0.5">
+          <p className="text-xs text-[#FCF6E0]/90 mt-0.5">
             Seluruh angka berasal langsung dari transaksi tersimpan pada database, bukan data contoh statis.
           </p>
         </div>
@@ -196,7 +204,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
           type="button"
           disabled={rangeTransactions.length === 0}
           onClick={handleDownloadCsv}
-          className="px-4 py-2 bg-[#C7320B] hover:bg-[#A12606] disabled:opacity-50 text-white text-xs font-bold rounded-xl inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+          className="px-4 py-2.5 bg-[#FF8234] hover:bg-[#e86e22] disabled:opacity-50 text-[#3E1004] text-xs font-extrabold rounded-xl inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
         >
           <Download className="w-4 h-4" />
           <span>Unduh CSV</span>
@@ -209,47 +217,47 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
           <button
             type="button"
             onClick={() => applyPreset('today')}
-            className="px-3 py-1.5 text-xs font-bold text-[#6E2C1B] hover:text-[#C7320B] rounded-lg cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold text-[#3E1004] hover:bg-[#FFFDF5] rounded-lg cursor-pointer"
           >
             Hari Ini
           </button>
           <button
             type="button"
             onClick={() => applyPreset('7d')}
-            className="px-3 py-1.5 text-xs font-bold text-[#6E2C1B] hover:text-[#C7320B] rounded-lg cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold text-[#3E1004] hover:bg-[#FFFDF5] rounded-lg cursor-pointer"
           >
             7 Hari
           </button>
           <button
             type="button"
             onClick={() => applyPreset('month')}
-            className="px-3 py-1.5 text-xs font-bold text-[#6E2C1B] hover:text-[#C7320B] rounded-lg cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold text-[#3E1004] hover:bg-[#FFFDF5] rounded-lg cursor-pointer"
           >
             Bulan Ini
           </button>
           <button
             type="button"
             onClick={() => applyPreset('all')}
-            className="px-3 py-1.5 text-xs font-bold text-[#6E2C1B] hover:text-[#C7320B] rounded-lg cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold text-[#3E1004] hover:bg-[#FFFDF5] rounded-lg cursor-pointer"
           >
             Semua Waktu
           </button>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap text-xs">
-          <label className="font-bold text-[#6E2C1B]">Dari</label>
+          <label className="font-bold text-[#3E1004]">Dari</label>
           <input
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="px-2.5 py-1.5 bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] font-mono tabular-nums"
+            className="px-2.5 py-1.5 bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] font-mono tabular-nums"
           />
-          <label className="font-bold text-[#6E2C1B]">Sampai</label>
+          <label className="font-bold text-[#3E1004]">Sampai</label>
           <input
             type="date"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="px-2.5 py-1.5 bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] font-mono tabular-nums"
+            className="px-2.5 py-1.5 bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] font-mono tabular-nums"
           />
         </div>
       </div>
@@ -266,7 +274,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
 
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1">
           <p className="text-xs font-semibold text-[#6E2C1B]">Jumlah Transaksi Selesai</p>
-          <p className="font-mono tabular-nums text-2xl font-black text-[#C7320B]">
+          <p className="font-mono tabular-nums text-2xl font-black text-[#3E1004]">
             {summary.txCount}
           </p>
           <p className="text-xs text-[#6E2C1B] font-mono tabular-nums">
@@ -294,8 +302,8 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
       {/* Payment Breakdown & Sold Products */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section className="lg:col-span-4 bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#EAD29C]">
-            <h2 className="font-heading font-black text-base text-[#C7320B]">
+          <div className="px-5 py-4 border-b border-[#EAD29C] bg-[#FCF6E0]/60">
+            <h2 className="font-heading font-black text-base text-[#3E1004]">
               Per Metode Pembayaran
             </h2>
           </div>
@@ -315,8 +323,8 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
         </section>
 
         <section className="lg:col-span-8 bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#EAD29C]">
-            <h2 className="font-heading font-black text-base text-[#C7320B]">
+          <div className="px-5 py-4 border-b border-[#EAD29C] bg-[#FCF6E0]/60">
+            <h2 className="font-heading font-black text-base text-[#3E1004]">
               Daftar Produk Terjual
             </h2>
           </div>
@@ -330,7 +338,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F5E7B8]/50 border-b border-[#EAD29C] text-[#6E2C1B] font-bold">
+                <thead className="bg-[#F5E7B8]/55 border-b border-[#EAD29C] text-[#3E1004] font-bold">
                   <tr>
                     <th className="py-3 px-4">Nama Produk (Snapshot)</th>
                     <th className="py-3 px-4 text-right">Qty Terjual</th>

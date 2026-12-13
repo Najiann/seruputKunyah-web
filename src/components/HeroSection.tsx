@@ -4,7 +4,7 @@ import { useProducts } from '../context/ProductContext';
 import { useCart } from '../context/CartContext';
 import { Product, ProductCategory } from '../types';
 import { formatRupiah } from '../utils/currency';
-import heroShowcaseImg from '../assets/images/hero_delivery_showcase_1797010058079.jpg';
+import heroShowcaseImg from '../assets/images/hero_delivery_showcase_v2_1797186321052.jpg';
 
 interface HeroSectionProps {
   onOrderNow: () => void;

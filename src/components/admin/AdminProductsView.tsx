@@ -321,13 +321,21 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      {/* Header Banner */}
+      <div
+        className="rounded-3xl p-5 sm:p-6 text-[#FCF6E0] shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        style={{
+          background: 'linear-gradient(115deg, #A12606 0%, #C7320B 58%, #FF8234 100%)',
+        }}
+      >
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#C7320B] tracking-tight">
+          <p className="text-xs font-semibold italic text-[#F5E7B8]">
+            Katalog, Foto &amp; Audit Mutasi Stok
+          </p>
+          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#FCF6E0] tracking-tight">
             Manajemen Produk &amp; Inventori
           </h1>
-          <p className="text-xs sm:text-sm text-[#6E2C1B] mt-0.5">
+          <p className="text-xs text-[#FCF6E0]/90 mt-0.5">
             Kelola katalog, harga Rupiah, status aktif/nonaktif (tanpa hapus riwayat lama), serta audit mutasi stok.
           </p>
         </div>
@@ -337,15 +345,15 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
             <button
               type="button"
               onClick={openCategoryModal}
-              className="px-3.5 py-2 bg-[#FFFDF5] border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] text-xs font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2.5 bg-[#FCF6E0] hover:bg-[#F5E7B8] text-[#3E1004] text-xs font-extrabold rounded-xl inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <Tag className="w-3.5 h-3.5" />
+              <Tag className="w-3.5 h-3.5 text-[#C7320B]" />
               <span>Kategori</span>
             </button>
             <button
               type="button"
               onClick={openCreateProduct}
-              className="px-4 py-2 bg-[#C7320B] hover:bg-[#A12606] text-white text-xs font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2.5 bg-[#FF8234] hover:bg-[#e86e22] text-[#3E1004] text-xs font-extrabold rounded-xl inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-sm"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah Produk</span>
@@ -355,12 +363,12 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
       </div>
 
       {/* Sub-tabs */}
-      <div className="inline-flex p-1 bg-[#F5E7B8]/70 border border-[#EAD29C] rounded-xl gap-1">
+      <div className="inline-flex p-1 bg-[#FFFDF5] border border-[#EAD29C] rounded-xl gap-1">
         <button
           type="button"
           onClick={() => setSubTab('catalog')}
           className={`px-3.5 py-1.5 text-xs font-bold rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-            subTab === 'catalog' ? 'bg-[#C7320B] text-white' : 'text-[#6E2C1B] hover:text-[#C7320B]'
+            subTab === 'catalog' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'text-[#6E2C1B] hover:text-[#C7320B]'
           }`}
         >
           <PackageCheck className="w-3.5 h-3.5" />
@@ -370,7 +378,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
           type="button"
           onClick={() => setSubTab('movements')}
           className={`px-3.5 py-1.5 text-xs font-bold rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-            subTab === 'movements' ? 'bg-[#C7320B] text-white' : 'text-[#6E2C1B] hover:text-[#C7320B]'
+            subTab === 'movements' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'text-[#6E2C1B] hover:text-[#C7320B]'
           }`}
         >
           <History className="w-3.5 h-3.5" />
@@ -378,7 +386,6 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
         </button>
       </div>
 
-      {/* Feedback Banner */}
       {actionError && (
         <div className="p-3.5 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626] flex items-center justify-between gap-2">
           <span className="flex items-center gap-2">
@@ -408,7 +415,6 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
 
       {subTab === 'catalog' ? (
         <div className="space-y-4">
-          {/* Filters */}
           <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-4 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
             <div className="relative flex-1 max-w-md">
               <Search className="w-4 h-4 text-[#6E2C1B] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -417,7 +423,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nama atau deskripsi produk..."
-                className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
               />
             </div>
 
@@ -425,7 +431,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="px-3 py-2 text-xs font-bold bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
+                className="px-3 py-2 text-xs font-bold bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
               >
                 <option value="all">Semua Kategori</option>
                 {categories.map((cat) => (
@@ -438,7 +444,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as 'all' | 'active' | 'inactive')}
-                className="px-3 py-2 text-xs font-bold bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
+                className="px-3 py-2 text-xs font-bold bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
               >
                 <option value="all">Semua Status</option>
                 <option value="active">Aktif Saja</option>
@@ -447,7 +453,6 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
             </div>
           </div>
 
-          {/* Product Table */}
           <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl overflow-hidden">
             {loading ? (
               <div className="p-8 text-center text-xs text-[#6E2C1B]">Memuat produk...</div>
@@ -458,7 +463,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F5E7B8]/50 border-b border-[#EAD29C] text-[#6E2C1B] font-bold">
+                  <thead className="bg-[#F5E7B8]/55 border-b border-[#EAD29C] text-[#3E1004] font-bold">
                     <tr>
                       <th className="py-3 px-4">Produk</th>
                       <th className="py-3 px-4">Kategori</th>
@@ -499,7 +504,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                               )}
                             </button>
                             <div className="min-w-0">
-                              <p className="font-bold text-sm text-[#C7320B] truncate">
+                              <p className="font-bold text-sm text-[#3E1004] truncate">
                                 {product.name}
                               </p>
                               <p className="text-[11px] text-[#6E2C1B] line-clamp-1 max-w-xs">
@@ -513,7 +518,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                           {product.category_name}
                         </td>
 
-                        <td className="py-3 px-4 text-right font-mono tabular-nums font-bold text-[#3E1004] whitespace-nowrap">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums font-bold text-[#C7320B] whitespace-nowrap">
                           {formatRupiah(product.price)}
                         </td>
 
@@ -547,7 +552,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setPhotoModalProduct(product)}
-                                className="px-2.5 py-1.5 bg-white border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer"
+                                className="px-2.5 py-1.5 bg-[#FCF6E0] border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer"
                                 title="Ganti foto produk"
                               >
                                 <Camera className="w-3 h-3" />
@@ -556,7 +561,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openEditProduct(product)}
-                                className="px-2.5 py-1.5 bg-white border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer"
+                                className="px-2.5 py-1.5 bg-[#FCF6E0] border border-[#EAD29C] hover:border-[#FF8234] text-[#3E1004] font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer"
                                 title="Edit produk"
                               >
                                 <Edit3 className="w-3 h-3" />
@@ -565,7 +570,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openStockModal(product)}
-                                className="px-2.5 py-1.5 bg-white border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer"
+                                className="px-2.5 py-1.5 bg-[#FCF6E0] border border-[#EAD29C] hover:border-[#FF8234] text-[#3E1004] font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer"
                                 title="Sesuaikan stok"
                               >
                                 <ArrowUpDown className="w-3 h-3" />
@@ -576,7 +581,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                                 onClick={() => void handleToggleActive(product)}
                                 className={`px-2.5 py-1.5 border font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer ${
                                   product.is_active
-                                    ? 'bg-white border-[#EAD29C] text-[#6E2C1B] hover:border-[#DC2626] hover:text-[#DC2626]'
+                                    ? 'bg-[#FCF6E0] border-[#EAD29C] text-[#6E2C1B] hover:border-[#DC2626] hover:text-[#DC2626]'
                                     : 'bg-[#16A34A]/10 border-[#16A34A]/30 text-[#16A34A]'
                                 }`}
                                 title={product.is_active ? 'Nonaktifkan produk' : 'Aktifkan produk'}
@@ -596,7 +601,6 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
           </div>
         </div>
       ) : (
-        /* Stock Movements Immutable Audit Log */
         <div className="space-y-4">
           <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
@@ -606,7 +610,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 value={movementSearch}
                 onChange={(e) => setMovementSearch(e.target.value)}
                 placeholder="Cari produk, alasan, atau no. transaksi..."
-                className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
               />
             </div>
 
@@ -615,7 +619,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
               onChange={(e) =>
                 setMovementTypeFilter(e.target.value as 'all' | 'sale' | 'adjustment' | 'return')
               }
-              className="px-3 py-2 text-xs font-bold bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
+              className="px-3 py-2 text-xs font-bold bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
             >
               <option value="all">Semua Tipe Mutasi</option>
               <option value="sale">Penjualan (sale)</option>
@@ -627,7 +631,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
           <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl overflow-hidden">
             {filteredMovements.length === 0 ? (
               <div className="p-8 text-center text-xs text-[#6E2C1B] space-y-1">
-                <p className="font-bold text-[#C7320B]">Belum ada mutasi stok tercatat</p>
+                <p className="font-bold text-[#3E1004]">Belum ada mutasi stok tercatat</p>
                 <p>
                   Setiap transaksi POS, penambahan stok awal, penyesuaian admin, maupun refund akan dicatat otomatis dan tidak dapat diedit bebas.
                 </p>
@@ -635,7 +639,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F5E7B8]/50 border-b border-[#EAD29C] text-[#6E2C1B] font-bold">
+                  <thead className="bg-[#F5E7B8]/55 border-b border-[#EAD29C] text-[#3E1004] font-bold">
                     <tr>
                       <th className="py-3 px-4">Waktu</th>
                       <th className="py-3 px-4">Produk</th>
@@ -692,199 +696,206 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
         <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
           <div
             onClick={() => setProductModalOpen(false)}
-            className="fixed inset-0 bg-[#3E1004]/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#3E1004]/55 backdrop-blur-xs"
           />
           <div className="min-h-full flex items-center justify-center p-4">
             <form
               onSubmit={(e) => void handleSaveProduct(e)}
-              className="relative bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4"
+              className="relative bg-[#FCF6E0] border border-[#EAD29C] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAD29C]">
-                <h2 className="font-heading text-lg font-black text-[#C7320B]">
+              <div
+                className="px-6 py-4 flex items-center justify-between text-[#FCF6E0]"
+                style={{
+                  background: 'linear-gradient(115deg, #A12606 0%, #C7320B 60%, #FF8234 100%)',
+                }}
+              >
+                <h2 className="font-heading text-lg font-black text-[#FCF6E0]">
                   {editingProduct ? 'Edit Produk' : 'Tambah Produk Baru'}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setProductModalOpen(false)}
-                  className="p-1 text-[#6E2C1B] hover:text-[#C7320B] cursor-pointer"
+                  className="p-1.5 text-[#FCF6E0] hover:bg-[#FCF6E0]/15 rounded-xl cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {productFormError && (
-                <div className="p-3 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626]">
-                  {productFormError}
-                </div>
-              )}
-
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-xs font-bold text-[#6E2C1B] mb-1">
-                    Nama Produk
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={prodName}
-                    onChange={(e) => setProdName(e.target.value)}
-                    placeholder="Contoh: Makaroni Basah Pedas"
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-bold text-[#6E2C1B] mb-1">Kategori</label>
-                    <select
-                      value={prodCategoryId}
-                      onChange={(e) => setProdCategoryId(e.target.value)}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
-                    >
-                      <option value="">Tanpa Kategori</option>
-                      {categories.map((cat) => (
-                        <option key={cat.id} value={cat.id}>
-                          {cat.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#6E2C1B] mb-1">
-                      Harga (Rupiah)
-                    </label>
-                    <input
-                      type="number"
-                      min={0}
-                      step={500}
-                      required
-                      value={prodPrice}
-                      onChange={(e) => setProdPrice(e.target.value)}
-                      className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
-                    />
-                  </div>
-                </div>
-
-                {!editingProduct && (
-                  <div>
-                    <label className="block text-xs font-bold text-[#6E2C1B] mb-1">
-                      Stok Awal (Inventory)
-                    </label>
-                    <input
-                      type="number"
-                      min={0}
-                      required
-                      value={prodInitialStock}
-                      onChange={(e) => setProdInitialStock(e.target.value)}
-                      className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
-                    />
+              <div className="p-6 space-y-4">
+                {productFormError && (
+                  <div className="p-3 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626]">
+                    {productFormError}
                   </div>
                 )}
 
-                <div>
-                  <label className="block text-xs font-bold text-[#6E2C1B] mb-1">Deskripsi</label>
-                  <textarea
-                    rows={2}
-                    value={prodDescription}
-                    onChange={(e) => setProdDescription(e.target.value)}
-                    placeholder="Keterangan singkat produk untuk katalog pembeli..."
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-bold text-[#6E2C1B]">
-                      Foto Produk (Upload atau URL)
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#3E1004] mb-1">
+                      Nama Produk
                     </label>
                     <input
-                      ref={formPhotoInputRef}
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp"
-                      onChange={(e) => void handleFormPhotoUpload(e.target.files?.[0])}
-                      className="hidden"
-                    />
-                    <button
-                      type="button"
-                      disabled={isUploadingInForm}
-                      onClick={() => formPhotoInputRef.current?.click()}
-                      className="px-2.5 py-1 text-[11px] font-bold text-[#C7320B] bg-[#F5E7B8] hover:bg-[#EAD29C] rounded-lg inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                    >
-                      <Upload className="w-3 h-3" />
-                      <span>{isUploadingInForm ? 'Mengunggah...' : 'Upload dari Perangkat'}</span>
-                    </button>
-                  </div>
-                  <div className="flex gap-3 items-center">
-                    <div className="w-12 h-12 rounded-xl bg-[#F5E7B8] border border-[#EAD29C] overflow-hidden shrink-0 flex items-center justify-center">
-                      {prodImageUrl ? (
-                        <img
-                          src={prodImageUrl}
-                          alt="Preview"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = 'none';
-                          }}
-                        />
-                      ) : (
-                        <span className="font-heading font-black text-sm text-[#C7320B]">?</span>
-                      )}
-                    </div>
-                    <input
                       type="text"
-                      value={prodImageUrl.startsWith('data:image/') ? '' : prodImageUrl}
-                      onChange={(e) => setProdImageUrl(e.target.value)}
-                      placeholder={
-                        prodImageUrl.startsWith('data:image/')
-                          ? 'Foto dari perangkat siap disimpan (tempel URL jika ingin ganti)'
-                          : '/images/makaroni-basah.jpg atau https://...'
-                      }
-                      className="flex-1 px-3 py-2 text-xs font-mono bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
+                      required
+                      value={prodName}
+                      onChange={(e) => setProdName(e.target.value)}
+                      placeholder="Contoh: Makaroni Basah Pedas"
+                      className="w-full px-3 py-2 text-sm bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
                     />
                   </div>
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {PRESET_PRODUCT_IMAGES.map((preset) => (
-                      <button
-                        key={preset.url}
-                        type="button"
-                        onClick={() => setProdImageUrl(preset.url)}
-                        className="px-2 py-1 text-[10px] font-bold bg-[#F5E7B8]/70 hover:bg-[#F5E7B8] text-[#C7320B] rounded-lg cursor-pointer"
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-[#3E1004] mb-1">Kategori</label>
+                      <select
+                        value={prodCategoryId}
+                        onChange={(e) => setProdCategoryId(e.target.value)}
+                        className="w-full px-3 py-2 text-sm bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
                       >
-                        {preset.label}
-                      </button>
-                    ))}
+                        <option value="">Tanpa Kategori</option>
+                        {categories.map((cat) => (
+                          <option key={cat.id} value={cat.id}>
+                            {cat.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#3E1004] mb-1">
+                        Harga (Rupiah)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        step={500}
+                        required
+                        value={prodPrice}
+                        onChange={(e) => setProdPrice(e.target.value)}
+                        className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
+                      />
+                    </div>
                   </div>
+
+                  {!editingProduct && (
+                    <div>
+                      <label className="block text-xs font-bold text-[#3E1004] mb-1">
+                        Stok Awal (Inventory)
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        required
+                        value={prodInitialStock}
+                        onChange={(e) => setProdInitialStock(e.target.value)}
+                        className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#3E1004] mb-1">Deskripsi</label>
+                    <textarea
+                      rows={2}
+                      value={prodDescription}
+                      onChange={(e) => setProdDescription(e.target.value)}
+                      placeholder="Keterangan singkat produk untuk katalog pembeli..."
+                      className="w-full px-3 py-2 text-sm bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-xs font-bold text-[#3E1004]">
+                        Foto Produk (Upload atau URL)
+                      </label>
+                      <input
+                        ref={formPhotoInputRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={(e) => void handleFormPhotoUpload(e.target.files?.[0])}
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        disabled={isUploadingInForm}
+                        onClick={() => formPhotoInputRef.current?.click()}
+                        className="px-2.5 py-1 text-[11px] font-bold text-[#C7320B] bg-[#F5E7B8] hover:bg-[#EAD29C] rounded-lg inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                      >
+                        <Upload className="w-3 h-3" />
+                        <span>{isUploadingInForm ? 'Mengunggah...' : 'Upload dari Perangkat'}</span>
+                      </button>
+                    </div>
+                    <div className="flex gap-3 items-center">
+                      <div className="w-12 h-12 rounded-xl bg-[#F5E7B8] border border-[#EAD29C] overflow-hidden shrink-0 flex items-center justify-center">
+                        {prodImageUrl ? (
+                          <img
+                            src={prodImageUrl}
+                            alt="Preview"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).style.display = 'none';
+                            }}
+                          />
+                        ) : (
+                          <span className="font-heading font-black text-sm text-[#C7320B]">?</span>
+                        )}
+                      </div>
+                      <input
+                        type="text"
+                        value={prodImageUrl.startsWith('data:image/') ? '' : prodImageUrl}
+                        onChange={(e) => setProdImageUrl(e.target.value)}
+                        placeholder={
+                          prodImageUrl.startsWith('data:image/')
+                            ? 'Foto dari perangkat siap disimpan (tempel URL jika ingin ganti)'
+                            : '/images/makaroni-basah.jpg atau https://...'
+                        }
+                        className="flex-1 px-3 py-2 text-xs font-mono bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
+                      />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {PRESET_PRODUCT_IMAGES.map((preset) => (
+                        <button
+                          key={preset.url}
+                          type="button"
+                          onClick={() => setProdImageUrl(preset.url)}
+                          className="px-2 py-1 text-[10px] font-bold bg-[#F5E7B8]/70 hover:bg-[#F5E7B8] text-[#C7320B] rounded-lg cursor-pointer"
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <label className="flex items-center gap-2.5 pt-1 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={prodIsActive}
+                      onChange={(e) => setProdIsActive(e.target.checked)}
+                      className="w-4 h-4 accent-[#C7320B]"
+                    />
+                    <span className="text-xs font-bold text-[#3E1004]">
+                      Tampilkan sebagai produk aktif di Website Publik &amp; POS
+                    </span>
+                  </label>
                 </div>
 
-                <label className="flex items-center gap-2.5 pt-1 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={prodIsActive}
-                    onChange={(e) => setProdIsActive(e.target.checked)}
-                    className="w-4 h-4 accent-[#C7320B]"
-                  />
-                  <span className="text-xs font-bold text-[#3E1004]">
-                    Tampilkan sebagai produk aktif di Website Publik &amp; POS
-                  </span>
-                </label>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#EAD29C]">
-                <button
-                  type="button"
-                  onClick={() => setProductModalOpen(false)}
-                  className="px-4 py-2 text-xs font-bold text-[#6E2C1B] hover:bg-[#F5E7B8]/60 rounded-xl cursor-pointer"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSavingProduct}
-                  className="px-5 py-2 bg-[#C7320B] hover:bg-[#A12606] disabled:opacity-50 text-white text-xs font-bold rounded-xl cursor-pointer"
-                >
-                  {isSavingProduct ? 'Menyimpan...' : 'Simpan Produk'}
-                </button>
+                <div className="flex justify-end gap-2 pt-3 border-t border-[#EAD29C]">
+                  <button
+                    type="button"
+                    onClick={() => setProductModalOpen(false)}
+                    className="px-4 py-2 text-xs font-bold text-[#6E2C1B] hover:bg-[#F5E7B8]/60 rounded-xl cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSavingProduct}
+                    className="px-5 py-2 bg-[#C7320B] hover:bg-[#A12606] disabled:opacity-50 text-[#FCF6E0] text-xs font-extrabold rounded-xl cursor-pointer"
+                  >
+                    {isSavingProduct ? 'Menyimpan...' : 'Simpan Produk'}
+                  </button>
+                </div>
               </div>
             </form>
           </div>
@@ -896,21 +907,26 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
         <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
           <div
             onClick={() => setStockModalProduct(null)}
-            className="fixed inset-0 bg-[#3E1004]/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#3E1004]/55 backdrop-blur-xs"
           />
           <div className="min-h-full flex items-center justify-center p-4">
             <form
               onSubmit={(e) => void handleSaveStockAdjustment(e)}
-              className="relative bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4"
+              className="relative bg-[#FCF6E0] border border-[#EAD29C] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAD29C]">
+              <div
+                className="px-6 py-4 flex items-center justify-between text-[#FCF6E0]"
+                style={{
+                  background: 'linear-gradient(115deg, #A12606 0%, #C7320B 60%, #FF8234 100%)',
+                }}
+              >
                 <div>
-                  <h2 className="font-heading text-lg font-black text-[#C7320B]">
+                  <h2 className="font-heading text-lg font-black text-[#FCF6E0]">
                     Sesuaikan Stok Produk
                   </h2>
-                  <p className="text-xs text-[#6E2C1B] font-semibold">
+                  <p className="text-xs text-[#F5E7B8] font-semibold">
                     {stockModalProduct.name} · Stok saat ini:{' '}
-                    <span className="font-mono tabular-nums font-black text-[#C7320B]">
+                    <span className="font-mono tabular-nums font-black text-[#FCF6E0]">
                       {stockModalProduct.quantity_on_hand}
                     </span>
                   </p>
@@ -918,82 +934,84 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setStockModalProduct(null)}
-                  className="p-1 text-[#6E2C1B] hover:text-[#C7320B] cursor-pointer"
+                  className="p-1.5 text-[#FCF6E0] hover:bg-[#FCF6E0]/15 rounded-xl cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {stockFormError && (
-                <div className="p-3 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626]">
-                  {stockFormError}
-                </div>
-              )}
+              <div className="p-6 space-y-4">
+                {stockFormError && (
+                  <div className="p-3 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626]">
+                    {stockFormError}
+                  </div>
+                )}
 
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-xs font-bold text-[#6E2C1B] mb-1">
-                    Tipe Mutasi
-                  </label>
-                  <select
-                    value={movementType}
-                    onChange={(e) => setMovementType(e.target.value as 'adjustment' | 'return')}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#EAD29C] rounded-xl text-[#3E1004]"
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#3E1004] mb-1">
+                      Tipe Mutasi
+                    </label>
+                    <select
+                      value={movementType}
+                      onChange={(e) => setMovementType(e.target.value as 'adjustment' | 'return')}
+                      className="w-full px-3 py-2 text-sm bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004]"
+                    >
+                      <option value="adjustment">Penyesuaian Stok (adjustment)</option>
+                      <option value="return">Retur Masuk (return)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#3E1004] mb-1">
+                      Perubahan Jumlah (+ tambah / - kurangi)
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      value={deltaInput}
+                      onChange={(e) => setDeltaInput(e.target.value)}
+                      className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004]"
+                    />
+                    <p className="text-[11px] text-[#6E2C1B] mt-1 font-mono tabular-nums">
+                      Estimasi stok akhir:{' '}
+                      <strong className={previewStock < 0 ? 'text-[#DC2626]' : 'text-[#16A34A]'}>
+                        {previewStock}
+                      </strong>
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#3E1004] mb-1">
+                      Alasan Mutasi (Wajib)
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={reasonInput}
+                      onChange={(e) => setReasonInput(e.target.value)}
+                      placeholder="Contoh: Restock batch pagi / barang rusak"
+                      className="w-full px-3 py-2 text-sm bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-2 pt-3 border-t border-[#EAD29C]">
+                  <button
+                    type="button"
+                    onClick={() => setStockModalProduct(null)}
+                    className="px-4 py-2 text-xs font-bold text-[#6E2C1B] hover:bg-[#F5E7B8]/60 rounded-xl cursor-pointer"
                   >
-                    <option value="adjustment">Penyesuaian Stok (adjustment)</option>
-                    <option value="return">Retur Masuk (return)</option>
-                  </select>
+                    Batal
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSavingStock || previewStock < 0}
+                    className="px-5 py-2 bg-[#C7320B] hover:bg-[#A12606] disabled:opacity-50 text-[#FCF6E0] text-xs font-extrabold rounded-xl cursor-pointer"
+                  >
+                    {isSavingStock ? 'Menyimpan...' : 'Simpan Mutasi'}
+                  </button>
                 </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#6E2C1B] mb-1">
-                    Perubahan Jumlah (+ tambah / - kurangi)
-                  </label>
-                  <input
-                    type="number"
-                    required
-                    value={deltaInput}
-                    onChange={(e) => setDeltaInput(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-[#EAD29C] rounded-xl text-[#3E1004]"
-                  />
-                  <p className="text-[11px] text-[#6E2C1B] mt-1 font-mono tabular-nums">
-                    Estimasi stok akhir:{' '}
-                    <strong className={previewStock < 0 ? 'text-[#DC2626]' : 'text-[#16A34A]'}>
-                      {previewStock}
-                    </strong>
-                  </p>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#6E2C1B] mb-1">
-                    Alasan Mutasi (Wajib)
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={reasonInput}
-                    onChange={(e) => setReasonInput(e.target.value)}
-                    placeholder="Contoh: Restock batch pagi / barang rusak"
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#EAD29C] rounded-xl text-[#3E1004]"
-                  />
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#EAD29C]">
-                <button
-                  type="button"
-                  onClick={() => setStockModalProduct(null)}
-                  className="px-4 py-2 text-xs font-bold text-[#6E2C1B] hover:bg-[#F5E7B8]/60 rounded-xl cursor-pointer"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSavingStock || previewStock < 0}
-                  className="px-5 py-2 bg-[#C7320B] hover:bg-[#A12606] disabled:opacity-50 text-white text-xs font-bold rounded-xl cursor-pointer"
-                >
-                  {isSavingStock ? 'Menyimpan...' : 'Simpan Mutasi'}
-                </button>
               </div>
             </form>
           </div>
@@ -1005,112 +1023,120 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
         <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
           <div
             onClick={() => setCategoryModalOpen(false)}
-            className="fixed inset-0 bg-[#3E1004]/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#3E1004]/55 backdrop-blur-xs"
           />
           <div className="min-h-full flex items-center justify-center p-4">
-            <div className="relative bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAD29C]">
-                <h2 className="font-heading text-lg font-black text-[#C7320B]">
+            <div className="relative bg-[#FCF6E0] border border-[#EAD29C] rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+              <div
+                className="px-6 py-4 flex items-center justify-between text-[#FCF6E0]"
+                style={{
+                  background: 'linear-gradient(115deg, #A12606 0%, #C7320B 60%, #FF8234 100%)',
+                }}
+              >
+                <h2 className="font-heading text-lg font-black text-[#FCF6E0]">
                   Kelola Kategori Produk
                 </h2>
                 <button
                   type="button"
                   onClick={() => setCategoryModalOpen(false)}
-                  className="p-1 text-[#6E2C1B] hover:text-[#C7320B] cursor-pointer"
+                  className="p-1.5 text-[#FCF6E0] hover:bg-[#FCF6E0]/15 rounded-xl cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="divide-y divide-[#EAD29C]/60 max-h-48 overflow-y-auto border border-[#EAD29C] rounded-xl bg-white">
-                {categories.map((cat) => (
-                  <div
-                    key={cat.id}
-                    className="px-3.5 py-2.5 flex items-center justify-between text-xs"
-                  >
-                    <div>
-                      <p className="font-bold text-[#3E1004]">{cat.name}</p>
-                      <p className="font-mono text-[11px] text-[#6E2C1B]">{cat.slug}</p>
+              <div className="p-6 space-y-4">
+                <div className="divide-y divide-[#EAD29C]/60 max-h-48 overflow-y-auto border border-[#EAD29C] rounded-xl bg-[#FFFDF5]">
+                  {categories.map((cat) => (
+                    <div
+                      key={cat.id}
+                      className="px-3.5 py-2.5 flex items-center justify-between text-xs"
+                    >
+                      <div>
+                        <p className="font-bold text-[#3E1004]">{cat.name}</p>
+                        <p className="font-mono text-[11px] text-[#6E2C1B]">{cat.slug}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingCatId(cat.id);
+                          setCatName(cat.name);
+                          setCatSlug(cat.slug);
+                          setCatFormError(null);
+                        }}
+                        className="text-xs font-bold text-[#C7320B] hover:underline cursor-pointer"
+                      >
+                        Edit
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingCatId(cat.id);
-                        setCatName(cat.name);
-                        setCatSlug(cat.slug);
-                        setCatFormError(null);
-                      }}
-                      className="text-xs font-bold text-[#C7320B] hover:underline cursor-pointer"
-                    >
-                      Edit
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              <form onSubmit={(e) => void handleSaveCategory(e)} className="space-y-3 pt-2">
-                {catFormError && (
-                  <div className="p-2.5 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626]">
-                    {catFormError}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label className="block text-xs font-bold text-[#6E2C1B] mb-1">Nama</label>
-                    <input
-                      type="text"
-                      required
-                      value={catName}
-                      onChange={(e) => handleCatNameChange(e.target.value)}
-                      placeholder="Contoh: Camilan"
-                      className="w-full px-3 py-2 text-xs bg-white border border-[#EAD29C] rounded-xl text-[#3E1004]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#6E2C1B] mb-1">Slug Unik</label>
-                    <input
-                      type="text"
-                      required
-                      value={catSlug}
-                      onChange={(e) => setCatSlug(e.target.value)}
-                      placeholder="camilan"
-                      className="w-full px-3 py-2 text-xs font-mono bg-white border border-[#EAD29C] rounded-xl text-[#3E1004]"
-                    />
-                  </div>
+                  ))}
                 </div>
 
-                <div className="flex justify-end gap-2">
-                  {editingCatId && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingCatId(undefined);
-                        setCatName('');
-                        setCatSlug('');
-                      }}
-                      className="px-3 py-2 text-xs font-bold text-[#6E2C1B] cursor-pointer"
-                    >
-                      Batal Edit
-                    </button>
+                <form onSubmit={(e) => void handleSaveCategory(e)} className="space-y-3 pt-2">
+                  {catFormError && (
+                    <div className="p-2.5 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626]">
+                      {catFormError}
+                    </div>
                   )}
-                  <button
-                    type="submit"
-                    disabled={isSavingCat}
-                    className="px-4 py-2 bg-[#C7320B] hover:bg-[#A12606] text-white text-xs font-bold rounded-xl cursor-pointer"
-                  >
-                    {isSavingCat
-                      ? 'Menyimpan...'
-                      : editingCatId
-                      ? 'Perbarui Kategori'
-                      : 'Tambah Kategori'}
-                  </button>
-                </div>
-              </form>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-xs font-bold text-[#3E1004] mb-1">Nama</label>
+                      <input
+                        type="text"
+                        required
+                        value={catName}
+                        onChange={(e) => handleCatNameChange(e.target.value)}
+                        placeholder="Contoh: Camilan"
+                        className="w-full px-3 py-2 text-xs bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-[#3E1004] mb-1">Slug Unik</label>
+                      <input
+                        type="text"
+                        required
+                        value={catSlug}
+                        onChange={(e) => setCatSlug(e.target.value)}
+                        placeholder="camilan"
+                        className="w-full px-3 py-2 text-xs font-mono bg-[#FFFDF5] border border-[#EAD29C] rounded-xl text-[#3E1004]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-2">
+                    {editingCatId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingCatId(undefined);
+                          setCatName('');
+                          setCatSlug('');
+                        }}
+                        className="px-3 py-2 text-xs font-bold text-[#6E2C1B] cursor-pointer"
+                      >
+                        Batal Edit
+                      </button>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={isSavingCat}
+                      className="px-4 py-2 bg-[#C7320B] hover:bg-[#A12606] text-[#FCF6E0] text-xs font-extrabold rounded-xl cursor-pointer"
+                    >
+                      {isSavingCat
+                        ? 'Menyimpan...'
+                        : editingCatId
+                        ? 'Perbarui Kategori'
+                        : 'Tambah Kategori'}
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
       )}
+
       {/* Dedicated Modal: Ganti Foto Produk */}
       <ProductPhotoModal
         product={photoModalProduct}

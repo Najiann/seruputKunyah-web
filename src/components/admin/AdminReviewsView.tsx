@@ -109,13 +109,21 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      {/* Header Banner */}
+      <div
+        className="rounded-3xl p-5 sm:p-6 text-[#FCF6E0] shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        style={{
+          background: 'linear-gradient(115deg, #A12606 0%, #C7320B 58%, #FF8234 100%)',
+        }}
+      >
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#C7320B] tracking-tight">
+          <p className="text-xs font-semibold italic text-[#F5E7B8]">
+            Moderasi &amp; Masukan Pelanggan
+          </p>
+          <h1 className="font-heading text-2xl sm:text-3xl font-black text-[#FCF6E0] tracking-tight">
             Ulasan &amp; Kritik Saran Pelanggan
           </h1>
-          <p className="text-xs sm:text-sm text-[#6E2C1B] mt-0.5">
+          <p className="text-xs text-[#FCF6E0]/90 mt-0.5">
             Pantau penilaian pelanggan yang masuk dari website publik serta moderasi ulasan yang tampil.
           </p>
         </div>
@@ -123,7 +131,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
         <button
           type="button"
           onClick={() => void onRefresh()}
-          className="px-3.5 py-2 bg-[#FFFDF5] border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] text-xs font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap self-start sm:self-auto"
+          className="px-4 py-2.5 bg-[#FF8234] hover:bg-[#e86e22] text-[#3E1004] text-xs font-extrabold rounded-xl inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap self-start sm:self-auto shadow-sm"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Muat Ulang</span>
@@ -153,7 +161,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
 
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1">
           <p className="text-xs font-semibold text-[#6E2C1B]">Rata-Rata Rating</p>
-          <p className="font-mono tabular-nums text-2xl font-black text-[#C7320B]">
+          <p className="font-mono tabular-nums text-2xl font-black text-[#3E1004]">
             {metrics.avg} / 5.0
           </p>
           <p className="text-xs text-[#6E2C1B]">Dari seluruh ulasan tersimpan</p>
@@ -176,7 +184,6 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
         </div>
       </div>
 
-      {/* Feedback Banner */}
       {actionError && (
         <div className="p-3.5 rounded-xl bg-[#DC2626]/10 border border-[#DC2626]/30 text-xs font-semibold text-[#DC2626] flex items-center justify-between gap-2">
           <span className="flex items-center gap-2">
@@ -198,7 +205,6 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
         </div>
       )}
 
-      {/* Filters */}
       <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-4 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-[#6E2C1B] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -207,7 +213,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari nama, menu, isi ulasan, atau saran..."
-            className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:ring-2 focus:ring-[#FF8234]"
+            className="w-full pl-9 pr-3 py-2 text-xs bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
           />
         </div>
 
@@ -217,7 +223,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
             onChange={(e) =>
               setVisibilityFilter(e.target.value as 'all' | 'published' | 'hidden')
             }
-            className="px-3 py-2 text-xs font-bold bg-white border border-[#EAD29C] rounded-xl text-[#3E1004]"
+            className="px-3 py-2 text-xs font-bold bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004]"
           >
             <option value="all">Semua Status</option>
             <option value="published">Tampil di Website</option>
@@ -227,7 +233,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
           <select
             value={ratingFilter}
             onChange={(e) => setRatingFilter(e.target.value as 'all' | '5' | '4' | 'low')}
-            className="px-3 py-2 text-xs font-bold bg-white border border-[#EAD29C] rounded-xl text-[#3E1004]"
+            className="px-3 py-2 text-xs font-bold bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004]"
           >
             <option value="all">Semua Bintang</option>
             <option value="5">Bintang 5</option>
@@ -237,13 +243,12 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
         </div>
       </div>
 
-      {/* Reviews List */}
       <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl overflow-hidden">
         {loading ? (
           <div className="p-8 text-center text-xs text-[#6E2C1B]">Memuat ulasan pelanggan...</div>
         ) : filteredReviews.length === 0 ? (
           <div className="p-10 text-center text-xs text-[#6E2C1B] space-y-1">
-            <p className="font-bold text-[#C7320B]">Belum ada ulasan yang cocok</p>
+            <p className="font-bold text-[#3E1004]">Belum ada ulasan yang cocok</p>
             <p>
               Ulasan yang dikirim pelanggan melalui formulir ulasan di website publik akan muncul otomatis di sini.
             </p>
@@ -258,7 +263,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-heading font-black text-sm text-[#C7320B]">
+                        <p className="font-heading font-black text-sm text-[#3E1004]">
                           {item.name}
                         </p>
                         <span className="text-xs text-[#6E2C1B]">
@@ -280,7 +285,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
                             key={s}
                             className={`w-4 h-4 ${
                               s <= item.rating
-                                ? 'text-amber-500 fill-amber-500'
+                                ? 'text-[#D97706] fill-[#D97706]'
                                 : 'text-[#EAD29C]'
                             }`}
                           />
@@ -293,7 +298,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
                             type="button"
                             disabled={isBusy}
                             onClick={() => void handleTogglePublished(item)}
-                            className="px-2.5 py-1.5 bg-white border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] text-xs font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer whitespace-nowrap disabled:opacity-50"
+                            className="px-2.5 py-1.5 bg-[#FCF6E0] border border-[#EAD29C] hover:border-[#FF8234] text-[#C7320B] text-xs font-bold rounded-lg inline-flex items-center gap-1 cursor-pointer whitespace-nowrap disabled:opacity-50"
                           >
                             {isPub ? (
                               <>
@@ -331,7 +336,7 @@ export const AdminReviewsView: React.FC<AdminReviewsViewProps> = ({
                               type="button"
                               disabled={isBusy}
                               onClick={() => setConfirmDeleteId(item.id)}
-                              className="p-1.5 bg-white border border-[#EAD29C] hover:border-[#DC2626] text-[#6E2C1B] hover:text-[#DC2626] rounded-lg cursor-pointer"
+                              className="p-1.5 bg-[#FCF6E0] border border-[#EAD29C] hover:border-[#DC2626] text-[#6E2C1B] hover:text-[#DC2626] rounded-lg cursor-pointer"
                               title="Hapus ulasan"
                               aria-label={`Hapus ulasan ${item.name}`}
                             >

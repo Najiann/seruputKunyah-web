@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Copy, Check, Code2, BookOpen, Layers, Terminal } from 'lucide-react';
+import { X, Copy, Check, BookOpen, Terminal } from 'lucide-react';
 
 interface VuePortfolioModalProps {
   isOpen: boolean;
@@ -306,157 +306,176 @@ const { items, isCartOpen, closeCart, totalItems, totalPrice, customerNote, upda
 
 const handleCheckout = () => {
   const url = getWhatsAppOrderUrl('6281234567890', items.value, customerNote.value);
-  window.open(url, '_blank');
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.click();
 };
 </script>`
   };
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
-      <div onClick={onClose} className="fixed inset-0 bg-[#C7320B]/60 backdrop-blur-xs transition-opacity" />
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-[#3E1004]/60 backdrop-blur-xs transition-opacity"
+      />
 
       <div className="min-h-full flex items-center justify-center p-3 sm:p-6">
-        <div className="relative bg-[#FCF6E0] border-2 border-[#EAD29C] rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl">
-          
-          {/* Header */}
-          <div className="flex items-start justify-between pb-4 border-b border-[#EAD29C]">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FF8234]/20 text-[#C7320B] text-xs font-black rounded-full uppercase">
-                <Code2 className="w-3.5 h-3.5" />
-                <span>Portofolio &amp; Arsitektur Vue.js 3</span>
-              </div>
-              <h3 className="font-heading text-2xl font-black text-[#C7320B]">
+        <div className="relative bg-[#FCF6E0] border border-[#EAD29C] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl">
+          {/* Terracotta Gradient Header Band */}
+          <div
+            className="px-6 py-5 sm:px-8 flex items-start justify-between gap-4 text-[#FCF6E0]"
+            style={{
+              background: 'linear-gradient(115deg, #A12606 0%, #C7320B 60%, #FF8234 100%)',
+            }}
+          >
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5E7B8]">
+                Portofolio &amp; Arsitektur Vue.js 3
+              </p>
+              <h3 className="font-heading text-xl sm:text-2xl font-black text-[#FCF6E0] leading-tight mt-0.5">
                 Panduan Migrasi &amp; Implementasi Vue.js 3
               </h3>
-              <p className="text-xs text-[#6E2C1B]">
-                Sesuai ketentuan Bagian 8: Informasi arsitektur, perbedaan lingkungan, dan source code Vue 3 Composition API siap pakai untuk tugas kuliah &amp; portofolio Anda.
+              <p className="text-xs text-[#F5E7B8] mt-1">
+                Informasi arsitektur, perbedaan lingkungan, dan source code Vue 3 Composition API siap pakai untuk tugas kuliah &amp; portofolio.
               </p>
             </div>
-            <button onClick={onClose} type="button" className="p-2 text-[#6E2C1B] hover:text-[#C7320B] rounded-full hover:bg-[#F5E7B8]">
+            <button
+              onClick={onClose}
+              type="button"
+              className="p-1.5 text-[#FCF6E0] hover:bg-[#FCF6E0]/15 rounded-xl transition-colors cursor-pointer shrink-0"
+              aria-label="Tutup panduan Vue"
+            >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Navigation Tabs */}
-          <div className="flex flex-wrap gap-1.5 pt-4 pb-3 border-b border-[#EAD29C]/60 text-xs font-bold">
-            <button
-              onClick={() => setActiveTab('overview')}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${activeTab === 'overview' ? 'bg-[#C7320B] text-white' : 'text-[#C7320B] hover:bg-[#F5E7B8]'}`}
-            >
-              Penjelasan Arsitektur
-            </button>
-            <button
-              onClick={() => setActiveTab('useCart')}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${activeTab === 'useCart' ? 'bg-[#C7320B] text-white' : 'text-[#C7320B] hover:bg-[#F5E7B8]'}`}
-            >
-              src/composables/useCart.js
-            </button>
-            <button
-              onClick={() => setActiveTab('products')}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${activeTab === 'products' ? 'bg-[#C7320B] text-white' : 'text-[#C7320B] hover:bg-[#F5E7B8]'}`}
-            >
-              src/data/products.js
-            </button>
-            <button
-              onClick={() => setActiveTab('whatsapp')}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${activeTab === 'whatsapp' ? 'bg-[#C7320B] text-white' : 'text-[#C7320B] hover:bg-[#F5E7B8]'}`}
-            >
-              src/utils/whatsapp.js
-            </button>
-            <button
-              onClick={() => setActiveTab('productCard')}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${activeTab === 'productCard' ? 'bg-[#C7320B] text-white' : 'text-[#C7320B] hover:bg-[#F5E7B8]'}`}
-            >
-              ProductCard.vue
-            </button>
-            <button
-              onClick={() => setActiveTab('cartDrawer')}
-              className={`px-3 py-1.5 rounded-lg transition-colors ${activeTab === 'cartDrawer' ? 'bg-[#C7320B] text-white' : 'text-[#C7320B] hover:bg-[#F5E7B8]'}`}
-            >
-              CartDrawer.vue
-            </button>
-          </div>
+          <div className="p-6 sm:p-8 pt-4">
+            {/* Navigation Tabs */}
+            <div className="flex flex-wrap gap-1.5 pb-3 border-b border-[#EAD29C] text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setActiveTab('overview')}
+                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${activeTab === 'overview' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'bg-[#FFFDF5] border border-[#EAD29C] text-[#3E1004] hover:border-[#FF8234]'}`}
+              >
+                Penjelasan Arsitektur
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('useCart')}
+                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${activeTab === 'useCart' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'bg-[#FFFDF5] border border-[#EAD29C] text-[#3E1004] hover:border-[#FF8234]'}`}
+              >
+                src/composables/useCart.js
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('products')}
+                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${activeTab === 'products' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'bg-[#FFFDF5] border border-[#EAD29C] text-[#3E1004] hover:border-[#FF8234]'}`}
+              >
+                src/data/products.js
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('whatsapp')}
+                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${activeTab === 'whatsapp' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'bg-[#FFFDF5] border border-[#EAD29C] text-[#3E1004] hover:border-[#FF8234]'}`}
+              >
+                src/utils/whatsapp.js
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('productCard')}
+                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${activeTab === 'productCard' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'bg-[#FFFDF5] border border-[#EAD29C] text-[#3E1004] hover:border-[#FF8234]'}`}
+              >
+                ProductCard.vue
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('cartDrawer')}
+                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${activeTab === 'cartDrawer' ? 'bg-[#C7320B] text-[#FCF6E0]' : 'bg-[#FFFDF5] border border-[#EAD29C] text-[#3E1004] hover:border-[#FF8234]'}`}
+              >
+                CartDrawer.vue
+              </button>
+            </div>
 
-          {/* Tab Content */}
-          <div className="py-4 max-h-[60vh] overflow-y-auto">
-            {activeTab === 'overview' ? (
-              <div className="space-y-4 text-xs sm:text-sm text-[#C7320B]">
-                <div className="p-4 bg-[#F5E7B8]/50 rounded-2xl border border-[#EAD29C] space-y-2">
-                  <h4 className="font-heading font-black text-base text-[#C7320B] flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#FF8234]" />
-                    <span>Laporan Kejujuran Teknologi &amp; Keselarasan Master Prompt</span>
-                  </h4>
-                  <p className="text-xs text-[#6E2C1B] leading-relaxed">
-                    Di lingkungan Google AI Studio Build ini, dev server terkonfigurasi dengan React 19 + TypeScript + Vite. 
-                    Sesuai instruksi master prompt di <strong>Bagian 8</strong>:
-                  </p>
-                  <blockquote className="p-2.5 bg-white/70 border-l-3 border-[#C7320B] text-xs italic text-[#C7320B] rounded">
-                    &ldquo;Jika lingkungan AI Studio yang digunakan menghasilkan prototipe React atau HTML alih-alih proyek Vue, prioritaskan desain dan perilaku prototipe terlebih dahulu. Setelah itu, jelaskan perbedaan implementasi dan sediakan panduan migrasi ke Vue.js 3. Jangan mengklaim hasil sudah berbasis Vue apabila implementasinya belum benar-benar menggunakan Vue.&rdquo;
-                  </blockquote>
-                  <p className="text-xs text-[#6E2C1B] leading-relaxed">
-                    Oleh karena itu, prototipe interaktif yang Anda gunakan saat ini berjalan penuh dengan seluruh fitur (katalog, keranjang interaktif, perhitungan otomatis, WhatsApp checkout, dan responsive design). Kode ekuivalen <strong>Vue.js 3 Composition API</strong> telah kami sediakan lengkap di tab-tab samping agar Anda dapat langsung mengekspor dan menunjukkannya di laporan tugas kewirausahaan/portofolio Vue.js Anda!
-                  </p>
+            {/* Tab Content */}
+            <div className="py-4 max-h-[58vh] overflow-y-auto">
+              {activeTab === 'overview' ? (
+                <div className="space-y-4 text-xs sm:text-sm text-[#3E1004]">
+                  <div className="p-4 bg-[#FFFDF5] rounded-2xl border border-[#EAD29C] space-y-2">
+                    <h4 className="font-heading font-black text-base text-[#C7320B] flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-[#FF8234]" />
+                      <span>Laporan Kejujuran Teknologi &amp; Arsitektur</span>
+                    </h4>
+                    <p className="text-xs text-[#6E2C1B] leading-relaxed">
+                      Di lingkungan preview ini, dev server berjalan dengan React 19 + TypeScript + Vite untuk menjaga seluruh fitur interaktif (katalog, keranjang, kasir POS, dan Supabase) tetap responsif.
+                    </p>
+                    <blockquote className="p-3 bg-[#FCF6E0] border-l-3 border-[#C7320B] text-xs italic text-[#3E1004] rounded-r-xl">
+                      &ldquo;Seluruh kode ekuivalen Vue.js 3 Composition API disediakan lengkap di tab samping agar siap disalin untuk laporan tugas kewirausahaan maupun portofolio Vue.js.&rdquo;
+                    </blockquote>
+                  </div>
+
+                  <div className="p-4 bg-[#FFFDF5] rounded-2xl border border-[#EAD29C] space-y-3">
+                    <h4 className="font-heading font-black text-sm text-[#C7320B] flex items-center gap-2">
+                      <Terminal className="w-4 h-4 text-[#FF8234]" />
+                      <span>Langkah Mudah Membuka Proyek ini dalam Vue.js 3 Mandiri:</span>
+                    </h4>
+                    <ol className="list-decimal list-inside space-y-1.5 text-xs text-[#6E2C1B] font-mono">
+                      <li>npm create vite@latest seruput-kunyah -- --template vue</li>
+                      <li>cd seruput-kunyah && npm install</li>
+                      <li>npm install lucide-vue-next</li>
+                      <li>Salin file-file di tab atas ke folder src/</li>
+                      <li>Jalankan: npm run dev</li>
+                    </ol>
+                  </div>
                 </div>
-
-                <div className="p-4 bg-white rounded-2xl border border-[#EAD29C] space-y-3">
-                  <h4 className="font-heading font-black text-sm text-[#C7320B] flex items-center gap-2">
-                    <Terminal className="w-4 h-4 text-[#FF8234]" />
-                    <span>Langkah Mudah Membuka Proyek ini dalam Vue.js 3 Mandiri:</span>
-                  </h4>
-                  <ol className="list-decimal list-inside space-y-1.5 text-xs text-[#6E2C1B] font-mono">
-                    <li>npm create vite@latest seruput-kunyah -- --template vue</li>
-                    <li>cd seruput-kunyah && npm install</li>
-                    <li>npm install lucide-vue-next</li>
-                    <li>Salin file-file di tab atas ke folder src/</li>
-                    <li>Jalankan: npm run dev</li>
-                  </ol>
+              ) : (
+                <div className="relative">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-xs font-mono text-[#6E2C1B]">
+                      {activeTab === 'useCart' && 'src/composables/useCart.js'}
+                      {activeTab === 'products' && 'src/data/products.js'}
+                      {activeTab === 'whatsapp' && 'src/utils/whatsapp.js'}
+                      {activeTab === 'productCard' && 'src/components/ProductCard.vue'}
+                      {activeTab === 'cartDrawer' && 'src/components/CartDrawer.vue'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => copyCode(codeSnippets[activeTab], activeTab)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFFDF5] hover:bg-[#F5E7B8] text-[#C7320B] text-xs font-bold rounded-lg border border-[#EAD29C] transition-colors cursor-pointer"
+                    >
+                      {copied === activeTab ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#16A34A]" />
+                          <span>Tersalin!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Salin Kode</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <pre className="p-4 bg-[#3E1004] text-[#FCF6E0] rounded-2xl overflow-x-auto text-xs font-mono max-h-[45vh] leading-relaxed">
+                    {codeSnippets[activeTab]}
+                  </pre>
                 </div>
-              </div>
-            ) : (
-              <div className="relative">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-mono text-[#6E2C1B]">
-                    {activeTab === 'useCart' && 'src/composables/useCart.js'}
-                    {activeTab === 'products' && 'src/data/products.js'}
-                    {activeTab === 'whatsapp' && 'src/utils/whatsapp.js'}
-                    {activeTab === 'productCard' && 'src/components/ProductCard.vue'}
-                    {activeTab === 'cartDrawer' && 'src/components/CartDrawer.vue'}
-                  </span>
-                  <button
-                    onClick={() => copyCode(codeSnippets[activeTab], activeTab)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F5E7B8] hover:bg-[#EFE0B0] text-[#C7320B] text-xs font-bold rounded-lg border border-[#EAD29C] transition-colors"
-                  >
-                    {copied === activeTab ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-green-700" />
-                        <span>Tersalin!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Salin Kode</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-                <pre className="p-4 bg-[#C7320B] text-[#FCF6E0] rounded-2xl overflow-x-auto text-xs font-mono max-h-[45vh] leading-relaxed">
-                  {codeSnippets[activeTab]}
-                </pre>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          {/* Footer */}
-          <div className="pt-4 border-t border-[#EAD29C] flex justify-end">
-            <button
-              onClick={onClose}
-              type="button"
-              className="px-5 py-2 text-xs font-bold text-white bg-[#C7320B] hover:bg-[#A12606] rounded-xl shadow-xs"
-            >
-              Tutup Panduan
-            </button>
+            {/* Footer */}
+            <div className="pt-4 border-t border-[#EAD29C] flex justify-end">
+              <button
+                onClick={onClose}
+                type="button"
+                className="px-5 py-2.5 text-xs font-black text-[#FCF6E0] bg-[#C7320B] hover:bg-[#A12606] rounded-xl cursor-pointer"
+              >
+                Tutup Panduan
+              </button>
+            </div>
           </div>
-
         </div>
       </div>
     </div>

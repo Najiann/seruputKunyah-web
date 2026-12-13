@@ -66,14 +66,19 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
   return (
     <div className="min-h-screen bg-[#FCF6E0] text-[#3E1004] flex">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-[#FFFDF5] border-r border-[#EAD29C] justify-between">
+      {/* Desktop Sidebar: Signature Deep Terracotta Gradient */}
+      <aside
+        className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 text-[#FCF6E0] justify-between border-r border-[#A12606]"
+        style={{
+          background: 'linear-gradient(180deg, #A12606 0%, #C7320B 55%, #8F2205 100%)',
+        }}
+      >
         <div>
-          <div className="px-5 py-5 border-b border-[#EAD29C]">
-            <Logo size="sm" variant="horizontal" />
+          <div className="px-5 py-5 border-b border-[#FCF6E0]/15">
+            <Logo size="sm" variant="horizontal" tone="light" hideSubtext />
           </div>
 
-          <nav className="p-3 space-y-1" aria-label="Navigasi Admin">
+          <nav className="p-3.5 space-y-1" aria-label="Navigasi Admin">
             {visibleNav.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -83,8 +88,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                   onClick={() => handleNavClick(item.id)}
                   className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'bg-[#C7320B] text-white'
-                      : 'text-[#6E2C1B] hover:bg-[#F5E7B8]/70 hover:text-[#C7320B]'
+                      ? 'bg-[#FF8234] text-[#3E1004] shadow-sm font-extrabold'
+                      : 'text-[#FCF6E0]/85 hover:bg-[#FCF6E0]/12 hover:text-[#FCF6E0]'
                   }`}
                 >
                   {item.icon}
@@ -95,10 +100,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#EAD29C] space-y-3">
-          <div className="text-xs text-[#6E2C1B] space-y-0.5">
-            <p className="font-bold text-[#C7320B] truncate">{profile?.display_name}</p>
-            <p>
+        <div className="p-4 border-t border-[#FCF6E0]/15 space-y-3 bg-[#8F2205]/40">
+          <div className="text-xs space-y-0.5">
+            <p className="font-extrabold text-[#FCF6E0] truncate">{profile?.display_name}</p>
+            <p className="text-[#F5E7B8]">
               {profile?.role === 'admin' ? 'Admin' : 'Kasir'} ·{' '}
               {isSupabaseMode ? 'Supabase Live' : 'Mode Lokal'}
             </p>
@@ -108,16 +113,16 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             <button
               type="button"
               onClick={onBackToStore}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#C7320B] bg-[#F5E7B8]/70 hover:bg-[#F5E7B8] border border-[#EAD29C] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#3E1004] bg-[#FCF6E0] hover:bg-[#F5E7B8] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#C7320B]" />
               <span>Website Publik</span>
             </button>
 
             <button
               type="button"
               onClick={() => void logout()}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#DC2626] hover:bg-[#DC2626]/10 rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#F5E7B8] hover:bg-[#FCF6E0]/12 hover:text-[#FCF6E0] rounded-xl transition-colors cursor-pointer whitespace-nowrap"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Keluar</span>
@@ -131,16 +136,21 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
             onClick={() => setMobileNavOpen(false)}
-            className="fixed inset-0 bg-[#3E1004]/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#3E1004]/50 backdrop-blur-xs"
           />
-          <aside className="relative w-72 max-w-[82vw] h-full bg-[#FFFDF5] border-r border-[#EAD29C] flex flex-col justify-between p-4">
+          <aside
+            className="relative w-72 max-w-[82vw] h-full text-[#FCF6E0] flex flex-col justify-between p-4"
+            style={{
+              background: 'linear-gradient(180deg, #A12606 0%, #C7320B 55%, #8F2205 100%)',
+            }}
+          >
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#EAD29C]">
-                <Logo size="sm" variant="horizontal" />
+              <div className="flex items-center justify-between pb-4 border-b border-[#FCF6E0]/20">
+                <Logo size="sm" variant="horizontal" tone="light" hideSubtext />
                 <button
                   type="button"
                   onClick={() => setMobileNavOpen(false)}
-                  className="p-1.5 text-[#6E2C1B] hover:text-[#C7320B] rounded-lg"
+                  className="p-1.5 text-[#F5E7B8] hover:text-[#FCF6E0] rounded-lg cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -155,8 +165,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                       onClick={() => handleNavClick(item.id)}
                       className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
                         active
-                          ? 'bg-[#C7320B] text-white'
-                          : 'text-[#6E2C1B] hover:bg-[#F5E7B8]/70 hover:text-[#C7320B]'
+                          ? 'bg-[#FF8234] text-[#3E1004] font-extrabold'
+                          : 'text-[#FCF6E0]/85 hover:bg-[#FCF6E0]/12 hover:text-[#FCF6E0]'
                       }`}
                     >
                       {item.icon}
@@ -167,23 +177,23 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               </nav>
             </div>
 
-            <div className="pt-4 border-t border-[#EAD29C] space-y-2">
-              <p className="text-xs text-[#6E2C1B]">
-                <strong className="text-[#C7320B]">{profile?.display_name}</strong> ·{' '}
+            <div className="pt-4 border-t border-[#FCF6E0]/20 space-y-2">
+              <p className="text-xs text-[#F5E7B8]">
+                <strong className="text-[#FCF6E0]">{profile?.display_name}</strong> ·{' '}
                 {profile?.role === 'admin' ? 'Admin' : 'Kasir'}
               </p>
               <button
                 type="button"
                 onClick={onBackToStore}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#C7320B] bg-[#F5E7B8]/70 border border-[#EAD29C] rounded-xl cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#3E1004] bg-[#FCF6E0] rounded-xl cursor-pointer"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C7320B]" />
                 <span>Website Publik</span>
               </button>
               <button
                 type="button"
                 onClick={() => void logout()}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#DC2626] hover:bg-[#DC2626]/10 rounded-xl cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-bold text-[#F5E7B8] hover:bg-[#FCF6E0]/12 rounded-xl cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Keluar</span>
@@ -195,7 +205,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Bar Contract: Breadcrumb on left, 1-2 actions on right */}
+        {/* Top Bar Contract */}
         <header className="h-16 bg-[#FFFDF5] border-b border-[#EAD29C] px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -209,7 +219,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             <div className="flex items-center gap-2 text-sm truncate">
               <span className="text-[#6E2C1B] font-medium">Admin</span>
               <span className="text-[#EAD29C]" aria-hidden="true">/</span>
-              <span className="font-heading font-black text-[#C7320B] truncate">
+              <span className="font-heading font-black text-[#3E1004] truncate">
                 {TAB_LABELS[activeTab]}
               </span>
             </div>
@@ -223,7 +233,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectTab('pos')}
-                className="px-4 py-2 bg-[#C7320B] hover:bg-[#A12606] text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-4 py-2 bg-[#FF8234] hover:bg-[#e86e22] text-[#3E1004] text-xs font-extrabold rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Buka POS
               </button>
