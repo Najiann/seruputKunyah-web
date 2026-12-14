@@ -1582,3 +1582,87 @@ export async function cancelOrRefundTransaction(
   writeJson(LOCAL_KEYS.stockMovements, [...returnMovements, ...movements]);
   syncPublicCatalogFromLocal();
 }
+
+export async function deleteAdminTransaction(
+  input: { transaction_id: string; restore_inventory: boolean },
+  actor: Profile
+): Promise<void> {
+  if (actor.role !== 'admin') {
+    throw new Error('Akses ditolak: hanya admin yang berwenang menghapus transaksi.');
+  }
+
+  const supabase = await ensureSupabaseClient();
+  if (supabase) {
+    const { error } = await supabase.rpc('admin_delete_transaction', {
+      p_transaction_id: input.transaction_id,
+      p_restore_inventory: input.restore_inventory,
+    });
+    if (error) {
+      if (
+        error.code === 'PGRST202' ||
+        error.message.toLowerCase().includes('could not find the function')
+      ) {
+        throw new Error(
+          'Database Supabase belum menjalankan SQL migrasi 004 (Hapus Transaksi). Jalankan file supabase/migrations/004_delete_transaction.sql di Supabase Dashboard -> SQL Editor -> Run.'
+        );
+      }
+      throw new Error(error.message);
+    }
+    return;
+  }
+
+  // Local sandbox mode
+  ensureLocalSeed();
+  const transactions = readJson<Omit<TransactionRecord, 'items'>[]>(LOCAL_KEYS.transactions, []);
+  const txItems = readJson<TransactionItem[]>(LOCAL_KEYS.transactionItems, []);
+  const inventory = readJson<RawLocalInventory[]>(LOCAL_KEYS.inventory, []);
+  const movements = readJson<StockMovement[]>(LOCAL_KEYS.stockMovements, []);
+
+  const tx = transactions.find((t) => t.id === input.transaction_id);
+  if (!tx) throw new Error('Transaksi tidak ditemukan atau sudah dihapus.');
+
+  const relatedItems = txItems.filter((it) => it.transaction_id === tx.id);
+  const nowIso = new Date().toISOString();
+  const returnMovements: StockMovement[] = [];
+
+  if (input.restore_inventory && tx.status === 'completed') {
+    for (const item of relatedItems) {
+      const invIdx = inventory.findIndex((i) => i.product_id === item.product_id);
+      if (invIdx > -1) {
+        inventory[invIdx] = {
+          ...inventory[invIdx],
+          quantity_on_hand: inventory[invIdx].quantity_on_hand + item.quantity,
+          updated_at: nowIso,
+        };
+      }
+      returnMovements.push({
+        id: generateId('mov'),
+        product_id: item.product_id,
+        product_name: item.product_name_snapshot,
+        movement_type: 'return',
+        quantity_delta: item.quantity,
+        reason: `Hapus transaksi salah input ${tx.transaction_number}`,
+        reference_transaction_id: null,
+        reference_transaction_number: null,
+        created_by: actor.id,
+        created_by_name: actor.display_name,
+        created_at: nowIso,
+      });
+    }
+  }
+
+  const nextTransactions = transactions.filter((t) => t.id !== tx.id);
+  const nextTxItems = txItems.filter((it) => it.transaction_id !== tx.id);
+  const nextMovements = movements.map((m) =>
+    m.reference_transaction_id === tx.id
+      ? { ...m, reference_transaction_id: null, reference_transaction_number: null }
+      : m
+  );
+
+  writeJson(LOCAL_KEYS.transactions, nextTransactions);
+  writeJson(LOCAL_KEYS.transactionItems, nextTxItems);
+  writeJson(LOCAL_KEYS.inventory, inventory);
+  writeJson(LOCAL_KEYS.stockMovements, [...returnMovements, ...nextMovements]);
+  syncPublicCatalogFromLocal();
+}
+
