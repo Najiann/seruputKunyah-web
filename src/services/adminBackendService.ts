@@ -1,6 +1,8 @@
 import { ensureSupabaseClient } from '../lib/supabase';
 import {
+  AdminCreateManualTransactionInput,
   AdminProduct,
+  AdminUpdateTransactionInput,
   Category,
   MovementType,
   PaymentMethod,
@@ -887,9 +889,48 @@ export async function listStockMovements(): Promise<StockMovement[]> {
 // ============================================================================
 // POS CHECKOUT & TRANSACTIONS
 // ============================================================================
+let cachedMigration003Available: boolean | null = null;
+
+export function isTransactionEditMigrationMissing(): boolean {
+  return cachedMigration003Available === false;
+}
+
 export async function listTransactions(): Promise<TransactionRecord[]> {
   const supabase = await ensureSupabaseClient();
   if (supabase) {
+    const mapRows = (rows: Array<Record<string, unknown>>): TransactionRecord[] =>
+      rows.map((row) => {
+        const prof = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
+        const rawItems = Array.isArray(row.transaction_items)
+          ? (row.transaction_items as Array<Record<string, unknown>>)
+          : [];
+        return {
+          id: String(row.id),
+          transaction_number: String(row.transaction_number),
+          created_by: row.created_by ? String(row.created_by) : null,
+          created_by_name: (prof as { display_name?: string } | null)?.display_name || 'Kasir',
+          status: row.status as TransactionStatus,
+          payment_method: row.payment_method as PaymentMethod,
+          payment_status: row.payment_status as PaymentStatus,
+          subtotal: Number(row.subtotal),
+          discount_total: Number(row.discount_total),
+          tip_total: Number(row.tip_total ?? 0),
+          grand_total: Number(row.grand_total),
+          notes: row.notes ? String(row.notes) : '',
+          idempotency_key: String(row.idempotency_key),
+          created_at: String(row.created_at),
+          items: rawItems.map((it) => ({
+            id: String(it.id),
+            transaction_id: String(it.transaction_id),
+            product_id: String(it.product_id),
+            product_name_snapshot: String(it.product_name_snapshot),
+            unit_price_snapshot: Number(it.unit_price_snapshot),
+            quantity: Number(it.quantity),
+            line_total: Number(it.line_total),
+          })),
+        };
+      });
+
     const { data, error } = await supabase
       .from('transactions')
       .select(`
@@ -901,7 +942,9 @@ export async function listTransactions(): Promise<TransactionRecord[]> {
         payment_status,
         subtotal,
         discount_total,
+        tip_total,
         grand_total,
+        notes,
         idempotency_key,
         created_at,
         profiles ( display_name ),
@@ -918,35 +961,47 @@ export async function listTransactions(): Promise<TransactionRecord[]> {
       .order('created_at', { ascending: false })
       .limit(500);
 
-    if (error) throw new Error(error.message);
+    if (!error) {
+      cachedMigration003Available = true;
+      return mapRows((data || []) as Array<Record<string, unknown>>);
+    }
 
-    return (data || []).map((row) => {
-      const prof = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
-      const rawItems = Array.isArray(row.transaction_items) ? row.transaction_items : [];
-      return {
-        id: String(row.id),
-        transaction_number: String(row.transaction_number),
-        created_by: row.created_by ? String(row.created_by) : null,
-        created_by_name: (prof as { display_name?: string } | null)?.display_name || 'Kasir',
-        status: row.status as TransactionStatus,
-        payment_method: row.payment_method as PaymentMethod,
-        payment_status: row.payment_status as PaymentStatus,
-        subtotal: Number(row.subtotal),
-        discount_total: Number(row.discount_total),
-        grand_total: Number(row.grand_total),
-        idempotency_key: String(row.idempotency_key),
-        created_at: String(row.created_at),
-        items: rawItems.map((it) => ({
-          id: String(it.id),
-          transaction_id: String(it.transaction_id),
-          product_id: String(it.product_id),
-          product_name_snapshot: String(it.product_name_snapshot),
-          unit_price_snapshot: Number(it.unit_price_snapshot),
-          quantity: Number(it.quantity),
-          line_total: Number(it.line_total),
-        })),
-      };
-    });
+    const msg = error.message.toLowerCase();
+    if (msg.includes('tip_total') || msg.includes('notes') || error.code === '42703') {
+      cachedMigration003Available = false;
+      const legacy = await supabase
+        .from('transactions')
+        .select(`
+          id,
+          transaction_number,
+          created_by,
+          status,
+          payment_method,
+          payment_status,
+          subtotal,
+          discount_total,
+          grand_total,
+          idempotency_key,
+          created_at,
+          profiles ( display_name ),
+          transaction_items (
+            id,
+            transaction_id,
+            product_id,
+            product_name_snapshot,
+            unit_price_snapshot,
+            quantity,
+            line_total
+          )
+        `)
+        .order('created_at', { ascending: false })
+        .limit(500);
+
+      if (legacy.error) throw new Error(legacy.error.message);
+      return mapRows((legacy.data || []) as Array<Record<string, unknown>>);
+    }
+
+    throw new Error(error.message);
   }
 
   ensureLocalSeed();
@@ -961,6 +1016,8 @@ export async function listTransactions(): Promise<TransactionRecord[]> {
 
   return transactions.map((tx) => ({
     ...tx,
+    tip_total: Number(tx.tip_total ?? 0),
+    notes: tx.notes || '',
     items: itemsByTx[tx.id] || [],
   }));
 }
@@ -977,20 +1034,44 @@ export async function submitPosCheckout(
   }
 
   const discount = Math.max(0, Math.round(Number(input.discount_total || 0)));
+  const tipTotal = Math.max(0, Math.round(Number(input.tip_total || 0)));
+  const notes = (input.notes || '').trim();
 
   const supabase = await ensureSupabaseClient();
   if (supabase) {
-    const { data, error } = await supabase.rpc('process_pos_checkout', {
+    let rpcResult = await supabase.rpc('process_pos_checkout', {
       p_items: input.items,
       p_payment_method: input.payment_method,
       p_payment_status: input.payment_status,
       p_discount_total: discount,
       p_idempotency_key: input.idempotency_key,
+      p_tip_total: tipTotal,
+      p_notes: notes,
     });
 
-    if (error) throw new Error(error.message);
+    if (
+      rpcResult.error &&
+      (rpcResult.error.code === 'PGRST202' ||
+        rpcResult.error.message.toLowerCase().includes('could not find the function'))
+    ) {
+      cachedMigration003Available = false;
+      if (tipTotal > 0 || notes.length > 0) {
+        throw new Error(
+          'Database Supabase belum di-update dengan migrasi 003 (kolom bonus kembalian & catatan). Jalankan file SQL 003_transaction_edits_and_tips.sql di Supabase SQL Editor terlebih dahulu.'
+        );
+      }
+      rpcResult = await supabase.rpc('process_pos_checkout', {
+        p_items: input.items,
+        p_payment_method: input.payment_method,
+        p_payment_status: input.payment_status,
+        p_discount_total: discount,
+        p_idempotency_key: input.idempotency_key,
+      });
+    }
 
-    const payload = data as {
+    if (rpcResult.error) throw new Error(rpcResult.error.message);
+
+    const payload = rpcResult.data as {
       transaction_id: string;
       idempotent_replay?: boolean;
     };
@@ -1094,7 +1175,7 @@ export async function submitPosCheckout(
     throw new Error('Total diskon tidak boleh melebihi subtotal.');
   }
 
-  const grandTotal = subtotal - discount;
+  const grandTotal = subtotal - discount + tipTotal;
   const newTx: Omit<TransactionRecord, 'items'> = {
     id: txId,
     transaction_number: txNumber,
@@ -1105,7 +1186,9 @@ export async function submitPosCheckout(
     payment_status: input.payment_status as PaymentStatus,
     subtotal,
     discount_total: discount,
+    tip_total: tipTotal,
     grand_total: grandTotal,
+    notes,
     idempotency_key: input.idempotency_key,
     created_at: nowIso,
   };
@@ -1121,6 +1204,306 @@ export async function submitPosCheckout(
     transaction: { ...newTx, items: builtItems },
     idempotentReplay: false,
   };
+}
+
+export async function updateAdminTransaction(
+  input: AdminUpdateTransactionInput,
+  actor: Profile
+): Promise<void> {
+  if (actor.role !== 'admin') {
+    throw new Error('Akses ditolak: hanya admin yang dapat mengedit transaksi.');
+  }
+  if (!input.items || input.items.length === 0) {
+    throw new Error('Transaksi harus memiliki minimal 1 item produk.');
+  }
+
+  const normalizedItems = input.items.map((it) => ({
+    product_id: it.product_id,
+    product_name: it.product_name.trim() || 'Produk',
+    unit_price: Math.max(0, Math.round(Number(it.unit_price || 0))),
+    quantity: Math.round(Number(it.quantity || 0)),
+  }));
+
+  if (normalizedItems.some((it) => !it.product_id || !Number.isFinite(it.quantity) || it.quantity <= 0)) {
+    throw new Error('Semua item harus memilih produk yang valid dengan jumlah minimal 1.');
+  }
+
+  const subtotal = normalizedItems.reduce((sum, it) => sum + it.unit_price * it.quantity, 0);
+  const discount = Math.max(0, Math.round(Number(input.discount_total || 0)));
+  const tipTotal = Math.max(0, Math.round(Number(input.tip_total || 0)));
+  if (discount > subtotal) {
+    throw new Error('Diskon tidak boleh melebihi subtotal item.');
+  }
+  const notes = (input.notes || '').trim();
+  const createdAtIso = new Date(input.created_at).toISOString();
+
+  const supabase = await ensureSupabaseClient();
+  if (supabase) {
+    const { error } = await supabase.rpc('admin_update_transaction', {
+      p_transaction_id: input.transaction_id,
+      p_payment_method: input.payment_method,
+      p_payment_status: input.payment_status,
+      p_status: input.status,
+      p_discount_total: discount,
+      p_tip_total: tipTotal,
+      p_notes: notes,
+      p_created_at: createdAtIso,
+      p_items: normalizedItems,
+      p_adjust_inventory: input.adjust_inventory,
+    });
+    if (error) {
+      if (
+        error.code === 'PGRST202' ||
+        error.message.toLowerCase().includes('could not find the function')
+      ) {
+        cachedMigration003Available = false;
+        throw new Error(
+          'Database Supabase belum menjalankan SQL migrasi 003. Klik tombol "Lihat & Salin Kode SQL" di atas untuk mengaktifkan fitur Edit Transaksi.'
+        );
+      }
+      throw new Error(error.message);
+    }
+    return;
+  }
+
+  // Local sandbox mode
+  ensureLocalSeed();
+  const transactions = readJson<Omit<TransactionRecord, 'items'>[]>(LOCAL_KEYS.transactions, []);
+  const txItems = readJson<TransactionItem[]>(LOCAL_KEYS.transactionItems, []);
+  const inventory = readJson<RawLocalInventory[]>(LOCAL_KEYS.inventory, []);
+  const movements = readJson<StockMovement[]>(LOCAL_KEYS.stockMovements, []);
+
+  const txIdx = transactions.findIndex((t) => t.id === input.transaction_id);
+  if (txIdx === -1) throw new Error('Transaksi tidak ditemukan.');
+
+  const prevTx = transactions[txIdx];
+  const prevItems = txItems.filter((it) => it.transaction_id === prevTx.id);
+  const nowIso = new Date().toISOString();
+  const nextInventory = inventory.map((i) => ({ ...i }));
+  const deltaMovements: StockMovement[] = [];
+
+  if (input.adjust_inventory) {
+    const deltaByProd: Record<string, { delta: number; name: string }> = {};
+    if (prevTx.status === 'completed') {
+      prevItems.forEach((it) => {
+        if (!deltaByProd[it.product_id]) {
+          deltaByProd[it.product_id] = { delta: 0, name: it.product_name_snapshot };
+        }
+        deltaByProd[it.product_id].delta += it.quantity;
+      });
+    }
+    if (input.status === 'completed') {
+      normalizedItems.forEach((it) => {
+        if (!deltaByProd[it.product_id]) {
+          deltaByProd[it.product_id] = { delta: 0, name: it.product_name };
+        }
+        deltaByProd[it.product_id].delta -= it.quantity;
+      });
+    }
+
+    for (const [prodId, info] of Object.entries(deltaByProd)) {
+      if (info.delta === 0) continue;
+      const invIdx = nextInventory.findIndex((i) => i.product_id === prodId);
+      const currQty = invIdx > -1 ? nextInventory[invIdx].quantity_on_hand : 0;
+      const nextQty = currQty + info.delta;
+      if (nextQty < 0) {
+        throw new Error(`Stok "${info.name}" tidak mencukupi (tersisa ${currQty}).`);
+      }
+      if (invIdx > -1) {
+        nextInventory[invIdx] = { product_id: prodId, quantity_on_hand: nextQty, updated_at: nowIso };
+      } else {
+        nextInventory.push({ product_id: prodId, quantity_on_hand: nextQty, updated_at: nowIso });
+      }
+      deltaMovements.push({
+        id: generateId('mov'),
+        product_id: prodId,
+        product_name: info.name,
+        movement_type: info.delta > 0 ? 'return' : 'adjustment',
+        quantity_delta: info.delta,
+        reason: `Edit transaksi ${prevTx.transaction_number}`,
+        reference_transaction_id: prevTx.id,
+        reference_transaction_number: prevTx.transaction_number,
+        created_by: actor.id,
+        created_by_name: actor.display_name,
+        created_at: nowIso,
+      });
+    }
+  }
+
+  const rebuiltItems: TransactionItem[] = normalizedItems.map((it) => ({
+    id: generateId('txi'),
+    transaction_id: prevTx.id,
+    product_id: it.product_id,
+    product_name_snapshot: it.product_name,
+    unit_price_snapshot: it.unit_price,
+    quantity: it.quantity,
+    line_total: it.unit_price * it.quantity,
+  }));
+
+  const otherItems = txItems.filter((it) => it.transaction_id !== prevTx.id);
+  transactions[txIdx] = {
+    ...prevTx,
+    payment_method: input.payment_method,
+    payment_status: input.payment_status,
+    status: input.status,
+    subtotal,
+    discount_total: discount,
+    tip_total: tipTotal,
+    grand_total: subtotal - discount + tipTotal,
+    notes,
+    created_at: createdAtIso,
+  };
+
+  writeJson(LOCAL_KEYS.inventory, nextInventory);
+  writeJson(LOCAL_KEYS.transactions, transactions);
+  writeJson(LOCAL_KEYS.transactionItems, [...rebuiltItems, ...otherItems]);
+  writeJson(LOCAL_KEYS.stockMovements, [...deltaMovements, ...movements]);
+  syncPublicCatalogFromLocal();
+}
+
+export async function createManualTransaction(
+  input: AdminCreateManualTransactionInput,
+  actor: Profile
+): Promise<TransactionRecord> {
+  if (actor.role !== 'admin') {
+    throw new Error('Akses ditolak: hanya admin yang dapat mencatat transaksi susulan.');
+  }
+  if (!input.items || input.items.length === 0) {
+    throw new Error('Minimal 1 item produk wajib dipilih.');
+  }
+
+  const normalizedItems = input.items.map((it) => ({
+    product_id: it.product_id,
+    product_name: it.product_name.trim() || 'Produk',
+    unit_price: Math.max(0, Math.round(Number(it.unit_price || 0))),
+    quantity: Math.round(Number(it.quantity || 0)),
+  }));
+
+  if (normalizedItems.some((it) => !it.product_id || !Number.isFinite(it.quantity) || it.quantity <= 0)) {
+    throw new Error('Semua item harus memilih produk valid dengan jumlah minimal 1.');
+  }
+
+  const subtotal = normalizedItems.reduce((sum, it) => sum + it.unit_price * it.quantity, 0);
+  const discount = Math.max(0, Math.round(Number(input.discount_total || 0)));
+  const tipTotal = Math.max(0, Math.round(Number(input.tip_total || 0)));
+  if (discount > subtotal) {
+    throw new Error('Diskon tidak boleh melebihi subtotal.');
+  }
+  const notes = (input.notes || '').trim();
+  const createdAtIso = new Date(input.created_at).toISOString();
+
+  const supabase = await ensureSupabaseClient();
+  if (supabase) {
+    const { data, error } = await supabase.rpc('admin_create_manual_transaction', {
+      p_items: normalizedItems,
+      p_payment_method: input.payment_method,
+      p_payment_status: input.payment_status,
+      p_discount_total: discount,
+      p_tip_total: tipTotal,
+      p_notes: notes,
+      p_created_at: createdAtIso,
+      p_adjust_inventory: input.adjust_inventory,
+    });
+    if (error) {
+      if (
+        error.code === 'PGRST202' ||
+        error.message.toLowerCase().includes('could not find the function')
+      ) {
+        cachedMigration003Available = false;
+        throw new Error(
+          'Database Supabase belum menjalankan SQL migrasi 003. Klik tombol "Lihat & Salin Kode SQL" di atas untuk mengaktifkan fitur ini.'
+        );
+      }
+      throw new Error(error.message);
+    }
+
+    const payload = data as { transaction_id: string };
+    const all = await listTransactions();
+    const created = all.find((t) => t.id === payload.transaction_id);
+    if (!created) throw new Error('Transaksi tersimpan tetapi gagal dimuat.');
+    return created;
+  }
+
+  // Local sandbox mode
+  ensureLocalSeed();
+  const transactions = readJson<Omit<TransactionRecord, 'items'>[]>(LOCAL_KEYS.transactions, []);
+  const txItems = readJson<TransactionItem[]>(LOCAL_KEYS.transactionItems, []);
+  const inventory = readJson<RawLocalInventory[]>(LOCAL_KEYS.inventory, []);
+  const movements = readJson<StockMovement[]>(LOCAL_KEYS.stockMovements, []);
+
+  const txId = generateId('tx');
+  const d = new Date(createdAtIso);
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const seqNum = String(transactions.length + 1).padStart(4, '0');
+  const txNumber = `TRX-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${seqNum}`;
+  const nowIso = new Date().toISOString();
+  const nextInventory = inventory.map((i) => ({ ...i }));
+  const builtMovements: StockMovement[] = [];
+
+  if (input.adjust_inventory) {
+    for (const it of normalizedItems) {
+      const invIdx = nextInventory.findIndex((i) => i.product_id === it.product_id);
+      const curr = invIdx > -1 ? nextInventory[invIdx].quantity_on_hand : 0;
+      if (curr < it.quantity) {
+        throw new Error(`Stok "${it.product_name}" tersisa ${curr}. Matikan centang potong stok jika stok sudah disesuaikan manual.`);
+      }
+      if (invIdx > -1) {
+        nextInventory[invIdx] = {
+          ...nextInventory[invIdx],
+          quantity_on_hand: curr - it.quantity,
+          updated_at: nowIso,
+        };
+      }
+      builtMovements.push({
+        id: generateId('mov'),
+        product_id: it.product_id,
+        product_name: it.product_name,
+        movement_type: 'sale',
+        quantity_delta: -it.quantity,
+        reason: `Input transaksi susulan ${txNumber}`,
+        reference_transaction_id: txId,
+        reference_transaction_number: txNumber,
+        created_by: actor.id,
+        created_by_name: actor.display_name,
+        created_at: nowIso,
+      });
+    }
+  }
+
+  const builtItems: TransactionItem[] = normalizedItems.map((it) => ({
+    id: generateId('txi'),
+    transaction_id: txId,
+    product_id: it.product_id,
+    product_name_snapshot: it.product_name,
+    unit_price_snapshot: it.unit_price,
+    quantity: it.quantity,
+    line_total: it.unit_price * it.quantity,
+  }));
+
+  const newTx: Omit<TransactionRecord, 'items'> = {
+    id: txId,
+    transaction_number: txNumber,
+    created_by: actor.id,
+    created_by_name: actor.display_name,
+    status: 'completed',
+    payment_method: input.payment_method,
+    payment_status: input.payment_status,
+    subtotal,
+    discount_total: discount,
+    tip_total: tipTotal,
+    grand_total: subtotal - discount + tipTotal,
+    notes,
+    idempotency_key: `manual-${generateId('idem')}`,
+    created_at: createdAtIso,
+  };
+
+  writeJson(LOCAL_KEYS.inventory, nextInventory);
+  writeJson(LOCAL_KEYS.transactions, [newTx, ...transactions]);
+  writeJson(LOCAL_KEYS.transactionItems, [...builtItems, ...txItems]);
+  writeJson(LOCAL_KEYS.stockMovements, [...builtMovements, ...movements]);
+  syncPublicCatalogFromLocal();
+
+  return { ...newTx, items: builtItems };
 }
 
 export async function cancelOrRefundTransaction(

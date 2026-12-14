@@ -47,6 +47,8 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [cart, setCart] = useState<PosCartLine[]>([]);
   const [discountInput, setDiscountInput] = useState<string>('0');
+  const [tipInput, setTipInput] = useState<string>('0');
+  const [notesInput, setNotesInput] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash');
   const [paymentStatus, setPaymentStatus] = useState<'paid' | 'pending'>('paid');
   const [idempotencyKey, setIdempotencyKey] = useState<string>(() => createIdempotencyKey());
@@ -75,7 +77,13 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
     return Math.min(num, subtotal);
   }, [discountInput, subtotal]);
 
-  const grandTotal = Math.max(0, subtotal - parsedDiscount);
+  const parsedTip = useMemo(() => {
+    const num = Number.parseInt(tipInput.replace(/[^0-9]/g, ''), 10);
+    if (!Number.isFinite(num) || num < 0) return 0;
+    return num;
+  }, [tipInput]);
+
+  const grandTotal = Math.max(0, subtotal - parsedDiscount + parsedTip);
 
   const addProductToCart = (product: AdminProduct) => {
     setErrorMsg(null);
@@ -124,9 +132,16 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
     setCart((prev) => prev.filter((l) => l.product.id !== productId));
   };
 
+  const addQuickTip = (amount: number) => {
+    const next = parsedTip + amount;
+    setTipInput(String(next));
+  };
+
   const resetCartForNextOrder = () => {
     setCart([]);
     setDiscountInput('0');
+    setTipInput('0');
+    setNotesInput('');
     setPaymentMethod('cash');
     setPaymentStatus('paid');
     setIdempotencyKey(createIdempotencyKey());
@@ -152,6 +167,8 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
           payment_method: paymentMethod,
           payment_status: paymentStatus,
           discount_total: parsedDiscount,
+          tip_total: parsedTip,
+          notes: notesInput.trim(),
           idempotency_key: idempotencyKey,
         },
         profile
@@ -184,7 +201,7 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
             Point of Sale (POS)
           </h1>
           <p className="text-xs text-[#FCF6E0]/90 mt-0.5">
-            Pilih produk aktif, atur kuantitas, pilih metode bayar, dan simpan transaksi secara atomik.
+            Pilih produk, catat diskon atau bonus kembalian tidak diambil, pilih metode bayar, dan simpan ke database.
           </p>
         </div>
       </div>
@@ -345,14 +362,14 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
             )}
 
             {cart.length === 0 ? (
-              <div className="py-10 text-center text-xs text-[#6E2C1B] space-y-1">
+              <div className="py-8 text-center text-xs text-[#6E2C1B] space-y-1">
                 <p className="font-bold text-[#3E1004]">Keranjang masih kosong</p>
                 <p>Klik produk di sebelah kiri untuk menambahkan ke pesanan.</p>
               </div>
             ) : (
-              <div className="divide-y divide-[#EAD29C]/60 max-h-64 overflow-y-auto pr-1">
+              <div className="divide-y divide-[#EAD29C]/60 max-h-56 overflow-y-auto pr-1">
                 {cart.map((line) => (
-                  <div key={line.product.id} className="py-3 flex items-center justify-between gap-2">
+                  <div key={line.product.id} className="py-2.5 flex items-center justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold text-[#3E1004] truncate">
                         {line.product.name}
@@ -402,6 +419,7 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
             )}
 
             <div className="pt-3 border-t border-[#EAD29C] space-y-3">
+              {/* Diskon */}
               <div className="flex items-center justify-between gap-3">
                 <label htmlFor="pos-discount" className="text-xs font-bold text-[#3E1004]">
                   Diskon (Rp)
@@ -412,6 +430,61 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
                   value={discountInput}
                   onChange={(e) => setDiscountInput(e.target.value.replace(/[^0-9]/g, '') || '0')}
                   className="w-32 text-right px-2.5 py-1.5 font-mono tabular-nums text-xs font-bold bg-[#FCF6E0] border border-[#EAD29C] rounded-lg text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
+                />
+              </div>
+
+              {/* Bonus / Kembalian Tidak Diambil */}
+              <div className="p-3 bg-[#FCF6E0] border border-[#EAD29C] rounded-xl space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor="pos-tip" className="text-xs font-bold text-[#3E1004]">
+                    Bonus / Kembalian Lebih (Rp)
+                  </label>
+                  <input
+                    id="pos-tip"
+                    type="text"
+                    value={tipInput}
+                    onChange={(e) => setTipInput(e.target.value.replace(/[^0-9]/g, '') || '0')}
+                    className="w-28 text-right px-2.5 py-1 font-mono tabular-nums text-xs font-black bg-[#FFFDF5] border border-[#EAD29C] rounded-lg text-[#16A34A] focus:outline-none focus:border-[#FF8234]"
+                  />
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {[500, 1000, 2000, 5000].map((amt) => (
+                    <button
+                      key={amt}
+                      type="button"
+                      onClick={() => addQuickTip(amt)}
+                      className="px-2 py-1 text-[11px] font-bold font-mono tabular-nums bg-[#FFFDF5] hover:bg-[#F5E7B8] border border-[#EAD29C] text-[#3E1004] rounded-lg cursor-pointer"
+                    >
+                      +{amt.toLocaleString('id-ID')}
+                    </button>
+                  ))}
+                  {parsedTip > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setTipInput('0')}
+                      className="px-2 py-1 text-[11px] font-bold text-[#DC2626] hover:underline cursor-pointer ml-auto"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+                <p className="text-[11px] text-[#6E2C1B]">
+                  Catat uang kembalian yang tidak diambil pembeli (Rp500 / Rp1.000 / Rp2.000) agar masuk ke omzet.
+                </p>
+              </div>
+
+              {/* Catatan Opsional */}
+              <div>
+                <label htmlFor="pos-notes" className="block text-xs font-bold text-[#3E1004] mb-1">
+                  Catatan (Opsional)
+                </label>
+                <input
+                  id="pos-notes"
+                  type="text"
+                  value={notesInput}
+                  onChange={(e) => setNotesInput(e.target.value)}
+                  placeholder="Contoh: Kembalian 2rb ikhlas / Pedas lv 2"
+                  className="w-full px-3 py-1.5 text-xs bg-[#FCF6E0] border border-[#EAD29C] rounded-lg text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
                 />
               </div>
 
@@ -474,17 +547,23 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
 
             <div className="pt-3 border-t border-[#EAD29C] space-y-2 text-xs">
               <div className="flex justify-between text-[#6E2C1B]">
-                <span>Subtotal</span>
+                <span>Subtotal Menu</span>
                 <span className="font-mono tabular-nums font-bold">{formatRupiah(subtotal)}</span>
               </div>
               {parsedDiscount > 0 && (
-                <div className="flex justify-between text-[#16A34A]">
+                <div className="flex justify-between text-[#DC2626]">
                   <span>Diskon</span>
                   <span className="font-mono tabular-nums font-bold">-{formatRupiah(parsedDiscount)}</span>
                 </div>
               )}
+              {parsedTip > 0 && (
+                <div className="flex justify-between text-[#16A34A]">
+                  <span>Bonus / Kembalian Lebih</span>
+                  <span className="font-mono tabular-nums font-bold">+{formatRupiah(parsedTip)}</span>
+                </div>
+              )}
               <div className="flex justify-between items-baseline text-base pt-2 border-t border-[#EAD29C]">
-                <span className="font-heading font-black text-[#3E1004]">Grand Total</span>
+                <span className="font-heading font-black text-[#3E1004]">Total Uang Masuk</span>
                 <span className="font-mono tabular-nums font-black text-lg text-[#C7320B]">
                   {formatRupiah(grandTotal)}
                 </span>
@@ -546,6 +625,12 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
                       {receiptTx.payment_method} · {receiptTx.payment_status === 'paid' ? 'Lunas' : 'Pending'}
                     </span>
                   </div>
+                  {receiptTx.notes && (
+                    <div className="flex justify-between gap-2">
+                      <span>Catatan</span>
+                      <span className="text-[#3E1004] text-right">{receiptTx.notes}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="border-y border-[#EAD29C] py-3 space-y-2">
@@ -563,17 +648,23 @@ export const AdminPosView: React.FC<AdminPosViewProps> = ({
 
                 <div className="space-y-1 text-xs">
                   <div className="flex justify-between text-[#6E2C1B]">
-                    <span>Subtotal</span>
+                    <span>Subtotal Menu</span>
                     <span className="font-mono tabular-nums">{formatRupiah(receiptTx.subtotal)}</span>
                   </div>
                   {receiptTx.discount_total > 0 && (
-                    <div className="flex justify-between text-[#16A34A]">
+                    <div className="flex justify-between text-[#DC2626]">
                       <span>Diskon</span>
                       <span className="font-mono tabular-nums">-{formatRupiah(receiptTx.discount_total)}</span>
                     </div>
                   )}
+                  {receiptTx.tip_total > 0 && (
+                    <div className="flex justify-between text-[#16A34A]">
+                      <span>Bonus / Kembalian Lebih</span>
+                      <span className="font-mono tabular-nums">+{formatRupiah(receiptTx.tip_total)}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-sm font-black text-[#C7320B] pt-1">
-                    <span>Grand Total</span>
+                    <span>Total Uang Masuk</span>
                     <span className="font-mono tabular-nums">{formatRupiah(receiptTx.grand_total)}</span>
                   </div>
                 </div>

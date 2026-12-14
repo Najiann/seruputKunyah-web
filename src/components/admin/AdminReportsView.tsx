@@ -88,6 +88,8 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
 
   const summary = useMemo(() => {
     const totalSales = completedTx.reduce((s, tx) => s + tx.grand_total, 0);
+    const totalMenuSubtotal = completedTx.reduce((s, tx) => s + tx.subtotal, 0);
+    const totalTips = completedTx.reduce((s, tx) => s + (tx.tip_total || 0), 0);
     const totalDiscount = completedTx.reduce((s, tx) => s + tx.discount_total, 0);
     const totalUnits = completedTx.reduce(
       (s, tx) => s + tx.items.reduce((acc, it) => acc + it.quantity, 0),
@@ -96,6 +98,8 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
     return {
       txCount: completedTx.length,
       totalSales,
+      totalMenuSubtotal,
+      totalTips,
       totalDiscount,
       totalUnits,
     };
@@ -109,6 +113,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
         method: m,
         count: list.length,
         total: list.reduce((s, tx) => s + tx.grand_total, 0),
+        tips: list.reduce((s, tx) => s + (tx.tip_total || 0), 0),
       };
     });
   }, [completedTx]);
@@ -153,7 +158,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
     };
 
     const lines: string[] = [
-      'No Transaksi,Waktu,Kasir,Metode,Status Pembayaran,Status Transaksi,Subtotal,Diskon,Grand Total',
+      'No Transaksi,Waktu,Kasir,Metode,Status Pembayaran,Status Transaksi,Subtotal,Diskon,Bonus Kembalian,Grand Total,Catatan',
       ...rangeTransactions.map((tx) =>
         [
           escapeCsv(tx.transaction_number),
@@ -164,7 +169,9 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
           escapeCsv(tx.status),
           tx.subtotal,
           tx.discount_total,
+          tx.tip_total || 0,
           tx.grand_total,
+          escapeCsv(tx.notes || ''),
         ].join(',')
       ),
     ];
@@ -269,7 +276,10 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
           <p className="font-mono tabular-nums text-2xl font-black text-[#C7320B]">
             {formatRupiah(summary.totalSales)}
           </p>
-          <p className="text-xs text-[#6E2C1B]">Dari transaksi berstatus selesai</p>
+          <p className="text-xs text-[#6E2C1B] font-mono tabular-nums">
+            Menu {formatRupiah(summary.totalMenuSubtotal)}
+            {summary.totalTips > 0 ? ` + Bonus ${formatRupiah(summary.totalTips)}` : ''}
+          </p>
         </div>
 
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1">
@@ -283,11 +293,13 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
         </div>
 
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1">
-          <p className="text-xs font-semibold text-[#6E2C1B]">Total Diskon Diberikan</p>
-          <p className="font-mono tabular-nums text-2xl font-black text-[#3E1004]">
-            {formatRupiah(summary.totalDiscount)}
+          <p className="text-xs font-semibold text-[#6E2C1B]">Bonus Kembalian &amp; Diskon</p>
+          <p className="font-mono tabular-nums text-2xl font-black text-[#16A34A]">
+            +{formatRupiah(summary.totalTips)}
           </p>
-          <p className="text-xs text-[#6E2C1B]">Potongan harga pada POS</p>
+          <p className="text-xs text-[#6E2C1B] font-mono tabular-nums">
+            Diskon POS: -{formatRupiah(summary.totalDiscount)}
+          </p>
         </div>
 
         <div className="bg-[#FFFDF5] border border-[#EAD29C] rounded-2xl p-5 space-y-1">
@@ -312,7 +324,12 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({ transactions
               <div key={row.method} className="px-5 py-3.5 flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold uppercase text-[#3E1004]">{row.method}</p>
-                  <p className="text-[#6E2C1B] font-mono tabular-nums">{row.count} transaksi</p>
+                  <p className="text-[#6E2C1B] font-mono tabular-nums">
+                    {row.count} transaksi
+                    {row.tips > 0 && (
+                      <span className="text-[#16A34A] font-semibold"> · bonus +{formatRupiah(row.tips)}</span>
+                    )}
+                  </p>
                 </div>
                 <p className="font-mono tabular-nums font-black text-sm text-[#C7320B]">
                   {formatRupiah(row.total)}

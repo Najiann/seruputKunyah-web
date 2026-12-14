@@ -52,6 +52,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
   const metrics = useMemo(() => {
     const revenue = filteredTx.reduce((acc, tx) => acc + tx.grand_total, 0);
+    const totalTips = filteredTx.reduce((acc, tx) => acc + (tx.tip_total || 0), 0);
     const itemsSold = filteredTx.reduce(
       (acc, tx) => acc + tx.items.reduce((s, it) => s + it.quantity, 0),
       0
@@ -60,6 +61,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     return {
       txCount: filteredTx.length,
       revenue,
+      totalTips,
       itemsSold,
       avgOrder,
     };
@@ -159,6 +161,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
           </p>
           <p className="text-xs text-[#6E2C1B] font-mono tabular-nums">
             Rata-rata {formatRupiah(metrics.avgOrder)} / transaksi
+            {metrics.totalTips > 0 && (
+              <span className="text-[#16A34A] font-semibold">
+                {' '}
+                · Bonus +{formatRupiah(metrics.totalTips)}
+              </span>
+            )}
           </p>
         </div>
 
@@ -405,7 +413,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                         </span>
                       </td>
                       <td className="py-2.5 px-4 text-right font-mono tabular-nums font-bold text-[#3E1004]">
-                        {formatRupiah(tx.grand_total)}
+                        <div>{formatRupiah(tx.grand_total)}</div>
+                        {(tx.tip_total || 0) > 0 && (
+                          <div className="text-[11px] font-semibold text-[#16A34A]">
+                            +{formatRupiah(tx.tip_total)} bonus
+                          </div>
+                        )}
                       </td>
                     </tr>
                   ))}

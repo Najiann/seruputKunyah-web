@@ -156,6 +156,7 @@ const AdminPortalShell: React.FC<AdminPortalProps> = ({ onBackToStore }) => {
       {activeTab === 'transactions' && (
         <AdminTransactionsView
           transactions={transactions}
+          products={products}
           loading={loadingData}
           onRefresh={refreshAll}
         />

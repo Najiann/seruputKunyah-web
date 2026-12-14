@@ -145,7 +145,9 @@ export interface TransactionRecord {
   payment_status: PaymentStatus;
   subtotal: number;
   discount_total: number;
+  tip_total: number;
   grand_total: number;
+  notes?: string;
   idempotency_key: string;
   created_at: string;
   items: TransactionItem[];
@@ -161,5 +163,38 @@ export interface PosCheckoutInput {
   payment_method: PaymentMethod;
   payment_status: 'paid' | 'pending';
   discount_total: number;
+  tip_total?: number;
+  notes?: string;
   idempotency_key: string;
+}
+
+export interface AdminTransactionItemInput {
+  product_id: string;
+  product_name: string;
+  unit_price: number;
+  quantity: number;
+}
+
+export interface AdminUpdateTransactionInput {
+  transaction_id: string;
+  payment_method: PaymentMethod;
+  payment_status: PaymentStatus;
+  status: TransactionStatus;
+  discount_total: number;
+  tip_total: number;
+  notes: string;
+  created_at: string;
+  items: AdminTransactionItemInput[];
+  adjust_inventory: boolean;
+}
+
+export interface AdminCreateManualTransactionInput {
+  items: AdminTransactionItemInput[];
+  payment_method: PaymentMethod;
+  payment_status: PaymentStatus;
+  discount_total: number;
+  tip_total: number;
+  notes: string;
+  created_at: string;
+  adjust_inventory: boolean;
 }
