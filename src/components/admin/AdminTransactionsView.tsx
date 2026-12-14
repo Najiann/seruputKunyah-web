@@ -97,7 +97,8 @@ export const AdminTransactionsView: React.FC<AdminTransactionsViewProps> = ({
         q &&
         !tx.transaction_number.toLowerCase().includes(q) &&
         !(tx.created_by_name || '').toLowerCase().includes(q) &&
-        !(tx.notes || '').toLowerCase().includes(q)
+        !(tx.notes || '').toLowerCase().includes(q) &&
+        !tx.items.some((it) => it.product_name_snapshot.toLowerCase().includes(q))
       ) {
         return false;
       }
@@ -454,7 +455,7 @@ export const AdminTransactionsView: React.FC<AdminTransactionsViewProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari no. transaksi, kasir, atau catatan..."
+            placeholder="Cari no. transaksi, nama menu, kasir, atau catatan..."
             className="w-full pl-9 pr-3 py-2 text-xs bg-[#FCF6E0] border border-[#EAD29C] rounded-xl text-[#3E1004] focus:outline-none focus:border-[#FF8234]"
           />
         </div>
@@ -500,7 +501,7 @@ export const AdminTransactionsView: React.FC<AdminTransactionsViewProps> = ({
                   <th className="py-3 px-4">No. Transaksi</th>
                   <th className="py-3 px-4">Waktu</th>
                   <th className="py-3 px-4">Kasir</th>
-                  <th className="py-3 px-4 text-right">Item</th>
+                  <th className="py-3 px-4">Item / Pesanan</th>
                   <th className="py-3 px-4">Pembayaran</th>
                   <th className="py-3 px-4">Status</th>
                   <th className="py-3 px-4 text-right">Bonus</th>
@@ -510,7 +511,6 @@ export const AdminTransactionsView: React.FC<AdminTransactionsViewProps> = ({
               </thead>
               <tbody className="divide-y divide-[#EAD29C]/60">
                 {filteredTx.map((tx) => {
-                  const totalQty = tx.items.reduce((sum, it) => sum + it.quantity, 0);
                   const statusMeta = STATUS_LABELS[tx.status];
                   return (
                     <tr key={tx.id} className="hover:bg-[#FCF6E0]/60 transition-colors">
@@ -534,8 +534,26 @@ export const AdminTransactionsView: React.FC<AdminTransactionsViewProps> = ({
                       <td className="py-3 px-4 text-[#3E1004] whitespace-nowrap">
                         {tx.created_by_name || 'Kasir'}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-[#3E1004]">
-                        {totalQty}
+                      <td className="py-3 px-4 text-[#3E1004] min-w-[170px] max-w-[250px]">
+                        {tx.items.length === 0 ? (
+                          <span className="text-[#6E2C1B]">—</span>
+                        ) : (
+                          <div className="space-y-0.5">
+                            {tx.items.map((it) => (
+                              <div
+                                key={it.id}
+                                className="flex items-baseline justify-between gap-2 text-xs"
+                              >
+                                <span className="font-semibold text-[#3E1004] truncate">
+                                  {it.product_name_snapshot}
+                                </span>
+                                <span className="font-mono tabular-nums font-bold text-[#6E2C1B] shrink-0">
+                                  ×{it.quantity}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </td>
                       <td className="py-3 px-4 uppercase font-semibold text-[#3E1004] whitespace-nowrap">
                         {tx.payment_method} ·{' '}

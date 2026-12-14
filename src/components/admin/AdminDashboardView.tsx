@@ -382,7 +382,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                   {recentTx.map((tx) => (
                     <tr key={tx.id} className="hover:bg-[#FCF6E0]/60 transition-colors">
                       <td className="py-2.5 px-4 font-mono tabular-nums font-bold text-[#C7320B]">
-                        {tx.transaction_number}
+                        <div>{tx.transaction_number}</div>
+                        {tx.items.length > 0 && (
+                          <div className="font-sans text-[11px] font-medium text-[#6E2C1B] truncate max-w-[200px]">
+                            {tx.items
+                              .map((it) => `${it.product_name_snapshot} ×${it.quantity}`)
+                              .join(', ')}
+                          </div>
+                        )}
                       </td>
                       <td className="py-2.5 px-4 font-mono tabular-nums text-[#6E2C1B]">
                         {new Date(tx.created_at).toLocaleString('id-ID', {
